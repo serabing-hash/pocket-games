@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포켓 퍼즐 · 별매듭 | 포켓 시리즈</title>
+<meta name="description" content="같은 모양의 별 세 개로 초승달을 감싸세요. 어디에 매듭을 짓느냐에 따라 다음 수가 달라지는 포켓 퍼즐의 별매듭을 실제 플레이 화면으로 만나보세요.">
+<meta property="og:title" content="포켓 퍼즐 · 별매듭 / Pocket Puzzle · Starweave">
+<meta property="og:image" content="https://serabing-hash.github.io/pocket-games/puzzle-assets/star-triangle.webp">
+<link rel="canonical" href="https://serabing-hash.github.io/pocket-games/puzzle.html">
+<link rel="alternate" hreflang="ko" href="https://serabing-hash.github.io/pocket-games/puzzle.html?lang=ko">
+<link rel="alternate" hreflang="en" href="https://serabing-hash.github.io/pocket-games/puzzle.html?lang=en">
+<link rel="icon" href="./mark.svg">
+<script>(()=>{const p=new URLSearchParams(location.search), q=p.get('lang');let l;try{l=localStorage.getItem('pocket-series-language');if(q==='en'||q==='ko')localStorage.setItem('pocket-series-language',q)}catch{}const lang=(q==='en'||q==='ko')?q:(l==='en'||l==='ko')?l:/^ko/i.test(navigator.language)?'ko':'en';document.documentElement.dataset.lang=lang;document.documentElement.lang=lang;if(lang==='en')document.title='Pocket Puzzle: Starweave | Pocket Series'})()</script>
+<style>
+*{box-sizing:border-box}[data-lang="ko"] [lang="en"],[data-lang="en"] [lang="ko"]{display:none}
+:root{color-scheme:dark;color:#f7eedf;background:#0b1020;font-family:system-ui,"Noto Sans KR",sans-serif;--gold:#ffcd82;--muted:#bbc7e4;--border:#35415e}
+body{margin:0;line-height:1.6}a{color:inherit}a:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:5px}
+.wrap{width:min(1150px,calc(100% - 48px));margin-inline:auto}.skip{position:absolute;top:-100px;left:1rem;background:#1c2943;padding:.5rem}.skip:focus{top:0;z-index:2}
+header{border-bottom:1px solid #273248;background:#0c1222}.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:66px}.brand{font-weight:780;text-decoration:none}.lang{display:flex;gap:.6rem;font-size:.9rem}.lang a{padding:.36rem .63rem;border:1px solid var(--border);border-radius:999px;text-decoration:none}[data-lang="ko"] .lang [data-select="ko"],[data-lang="en"] .lang [data-select="en"]{background:#2b344e;color:#ffe0ab}
+.hero{min-height:580px;display:grid;grid-template-columns:1fr minmax(0,1.05fr);align-items:center;gap:clamp(1.5rem,5vw,4rem);padding-block:clamp(2.5rem,7vw,6rem);background:radial-gradient(ellipse at 92% 48%,#2839556f,transparent 68%)}h1,h2,p,figure{margin:0}.kicker{font-weight:760;color:var(--gold);font-size:.78rem;letter-spacing:.15em}.hero h1{font-size:clamp(2.45rem,6vw,5.7rem);line-height:1.05;letter-spacing:-.065em;margin:.18em 0 .3em}.hero h1 small{display:block;margin-top:.26em;font-size:.5em;color:var(--gold);letter-spacing:-.02em}.lead{max-width:40ch;font-size:clamp(1.05rem,2vw,1.34rem);line-height:1.55}.sub{margin-top:.88rem;color:var(--muted);max-width:43ch}.cta{display:inline-block;margin-top:1.35rem;padding:.65rem 1.02rem;color:#0e1626;background:#ffce84;border-radius:10px;text-decoration:none;font-weight:730}
+.art{display:block;border-radius:23px;overflow:hidden;border:1px solid #5b505e;background:#111a30;box-shadow:0 20px 58px #0009}.art img{width:100%;aspect-ratio:768/917;object-fit:contain}.artcap{font-size:.84rem;color:var(--muted);margin-top:.6rem}
+section.gallery{padding:1.8rem 0 3.5rem}h2{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.16;letter-spacing:-.045em}.section-sub{margin:.55rem 0 1.2rem;color:var(--muted)}.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.tile{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:#111a2d}.tile a{display:block}.tile img{display:block;width:100%;aspect-ratio:1363/936;object-fit:contain}.tile figcaption{border-top:1px solid var(--border);padding:.85rem 1rem;color:var(--muted);font-size:.92rem}.tile strong{display:block;color:#fff3db;font-size:1rem}.notice{padding:1.4rem 1.55rem;margin-bottom:3.8rem;border:1px solid var(--border);border-radius:16px;background:#151f35}.notice p+p{margin-top:.4rem}.notice p:first-child{color:var(--gold);font-weight:750}footer{border-top:1px solid var(--border);padding:1.2rem 0 2rem;color:var(--muted);font-size:.9rem}footer a{display:inline-block;margin-right:1rem}
+@media(max-width:780px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr;gap:1.6rem;min-height:0}.art{max-width:38rem;margin-inline:auto}.gallery-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(2.4rem,11vw,4.4rem)}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="ko">본문으로 건너뛰기</span><span lang="en">Skip to content</span></a>
+<header><div class="wrap top">
+<a class="brand" href="./?lang=ko" lang="ko">◈ 포켓 시리즈</a><a class="brand" href="./en.html?lang=en" lang="en">◈ Pocket Series</a>
+<nav class="lang" aria-label="Language / 언어"><a data-select="ko" href="?lang=ko">한국어</a><a data-select="en" href="?lang=en">English</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div>
+<p class="kicker">POCKET PUZZLE · PUZZLE LAB</p>
+<h1 lang="ko">포켓 퍼즐<small>별매듭</small></h1>
+<h1 lang="en">Pocket Puzzle<small>Starweave</small></h1>
+<p class="lead" lang="ko">같은 모양의 별 세 개로 초승달을 감싸세요. 어느 꼭짓점에 매듭을 지을지에 따라 다음 수의 별 배치가 달라져요.</p>
+<p class="lead" lang="en">Link three matching stars to enclose a crescent. Choose which corner anchors the knot, and the remaining stars shift for your next move.</p>
+<p class="sub" lang="ko">별잇기와 한붓그리기 같은 짧은 퍼즐 사이에서, 별매듭은 한 수 뒤까지 내다보는 재미를 더해요.</p>
+<p class="sub" lang="en">Alongside quick puzzles like Dot Link and One Stroke, Starweave challenges you to plan one move ahead.</p>
+<a class="cta" href="#screens"><span lang="ko">실제 플레이 화면 보기</span><span lang="en">See gameplay screenshots</span></a>
+</div>
+<figure><a class="art" href="./puzzle-assets/star-triangle.webp"><img src="./puzzle-assets/starweave-cover.webp" alt="별 세 개가 초승달을 감싼 화면 / Three stars around a crescent" width="768" height="917" fetchpriority="high"></a><figcaption class="artcap"><span lang="ko">별매듭 실제 R78 웹 플레이 화면. 누르면 전체 화면을 볼 수 있어요.</span><span lang="en">Captured in the R78 web build. Tap to see the full screen.</span></figcaption></figure>
+</section>
+<section class="gallery" id="screens">
+<h2><span lang="ko">첫 번째 밤하늘</span><span lang="en">Your first night sky</span></h2>
+<p class="section-sub"><span lang="ko">웹 빌드에서 달 두 개를 두 수 만에 건진 실제 플레이입니다. 이미지를 누르면 크게 열려요.</span><span lang="en">Two crescents in two moves, captured from the web build. Open any image to enlarge it.</span></p>
+<div class="gallery-grid">
+<figure class="tile"><a href="./puzzle-assets/first-board.webp"><img src="./puzzle-assets/first-board.webp" alt="첫 별매듭 보드 / First Starweave board" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">01. 같은 모양의 별을 찾아요</strong><strong lang="en">01. Find matching stars</strong><span lang="ko">두 초승달을 보고 먼저 건질 달을 골라요.</span><span lang="en">Look at both crescents and choose which one to collect first.</span></figcaption></figure>
+<figure class="tile"><a href="./puzzle-assets/star-triangle.webp"><img src="./puzzle-assets/star-triangle.webp" alt="삼각형과 별 이동 미리보기 / Triangle and movement preview" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">02. 삼각형과 이동 방향을 확인해요</strong><strong lang="en">02. Preview the triangle and the move</strong><span lang="ko">다른 꼭짓점을 눌러 매듭을 지을 방향을 바꿔요.</span><span lang="en">Tap another corner to change which way the stars will move.</span></figcaption></figure>
+<figure class="tile"><a href="./puzzle-assets/moon-collected.webp"><img src="./puzzle-assets/moon-collected.webp" alt="첫 번째 초승달 수집 / Collecting the first crescent" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">03. 달을 건지면 보드가 바뀌어요</strong><strong lang="en">03. Collect a crescent and reshape the board</strong><span lang="ko">별들이 움직이고, 두 번째 달로 가는 삼각형이 생겨요.</span><span lang="en">The stars shift, opening a new triangle around the second crescent.</span></figcaption></figure>
+<figure class="tile"><a href="./puzzle-assets/board-clear.webp"><img src="./puzzle-assets/board-clear.webp" alt="두 달을 두 수 만에 건진 결과 / Two crescents collected in two moves" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">04. 밤하늘 완성</strong><strong lang="en">04. Weave the night sky</strong><span lang="ko">첫판에서는 두 수로 두 달을 모두 건졌어요.</span><span lang="en">Both crescents are collected in two moves on the first board.</span></figcaption></figure>
+</div>
+</section>
+<div class="notice">
+<div lang="ko"><p>출시 준비 중</p><p>이 페이지는 게임 소개입니다. Android 출시 후 <strong>플레이스토어에서 검색하세요.</strong></p></div>
+<div lang="en"><p>In development</p><p>This is a game preview. Search for Pocket Puzzle on Google Play after release.</p></div>
+</div>
+</main>
+<footer><div class="wrap"><a lang="ko" href="./?lang=ko">포켓 시리즈로 돌아가기</a><a lang="en" href="./en.html?lang=en">Back to Pocket Series</a><a lang="ko" href="./privacy/">개인정보처리방침</a><a lang="en" href="./privacy/#en">Privacy policy</a></div></footer>
+</body>
+</html>
