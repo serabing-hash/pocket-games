@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>포켓 퍼즐 · 끝말잇기와 별매듭 | 포켓 시리즈</title>
-<meta name="description" content="포켓 퍼즐 R78의 한국어·영어 끝말잇기와 별매듭을 실제 게임 화면으로 만나보세요.">
-<meta property="og:title" content="포켓 퍼즐 · 끝말잇기 / Pocket Puzzle · Word Chain">
+<meta name="description" content="한국어·영어 끝말잇기와 별매듭 미리보기. 무엇을 하는 게임인지 실제 플레이 화면으로 확인하세요.">
+<meta property="og:title" content="포켓 퍼즐 · 끝말잇기와 별매듭 / Pocket Puzzle">
 <meta property="og:image" content="https://serabing-hash.github.io/pocket-games/puzzle-assets/wordchain/chain.webp">
 <link rel="canonical" href="https://serabing-hash.github.io/pocket-games/puzzle.html">
 <link rel="alternate" hreflang="ko" href="https://serabing-hash.github.io/pocket-games/puzzle.html?lang=ko">
@@ -22,6 +22,14 @@ header{border-bottom:1px solid #273248;background:#0c1222}.top{display:flex;just
 .art{display:block;border-radius:23px;overflow:hidden;border:1px solid #5b505e;background:#111a30;box-shadow:0 20px 58px #0009}.art img{width:100%;aspect-ratio:535/936;max-height:560px;object-fit:contain}.artcap{font-size:.84rem;color:var(--muted);margin-top:.6rem}
 section.gallery{padding:1.8rem 0 3.5rem}h2{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.16;letter-spacing:-.045em}.section-sub{margin:.55rem 0 1.2rem;color:var(--muted)}.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.tile{overflow:hidden;border:1px solid var(--border);border-radius:16px;background:#111a2d}.tile a{display:block}.tile img{display:block;width:100%;aspect-ratio:1363/936;object-fit:contain}.tile figcaption{border-top:1px solid var(--border);padding:.85rem 1rem;color:var(--muted);font-size:.92rem}.tile strong{display:block;color:#fff3db;font-size:1rem}.notice{padding:1.4rem 1.55rem;margin-bottom:3.8rem;border:1px solid var(--border);border-radius:16px;background:#151f35}.notice p+p{margin-top:.4rem}.notice p:first-child{color:var(--gold);font-weight:750}footer{border-top:1px solid var(--border);padding:1.2rem 0 2rem;color:var(--muted);font-size:.9rem}footer a{display:inline-block;margin-right:1rem}
 @media(max-width:780px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr;gap:1.6rem;min-height:0}.art{max-width:38rem;margin-inline:auto}.gallery-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(2.4rem,11vw,4.4rem)}}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Keep intrinsic image dimensions for layout, not as a fixed rendered height. */
+.art img,.tile img,.mode img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:auto;object-fit:contain}
+.hero{display:block;min-height:0;padding:clamp(2.1rem,7vw,5rem) 0 clamp(1.3rem,3vw,2.2rem);background:radial-gradient(ellipse at 26% 15%,#28395588,transparent 70%)}
+.hero h1{font-size:clamp(2.8rem,9vw,6rem);max-width:19ch}.hero .lead{max-width:53ch;text-wrap:pretty}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:0 0 2rem}.mode{min-width:0;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#151f35}.mode h2{font-size:clamp(1.5rem,3.2vw,2.2rem)}.mode .copy{padding:1.1rem 1.2rem}.mode .copy p{margin:.5rem 0 .85rem;color:var(--muted);text-wrap:pretty}.mode .tag{font-size:.78rem;color:var(--gold);font-weight:720;display:block;margin-bottom:.4rem}.mode .jump{color:var(--gold);display:inline-block;padding:.4rem 0;text-underline-offset:.22em}.mode .shot{background:#0b1020;border-top:1px solid var(--border)}.gallery{scroll-margin-top:1rem}.notice a{font-weight:750;text-underline-offset:.2em}.mode img{aspect-ratio:1363/936;object-fit:contain}
+@media(max-width:640px){.mode-grid{grid-template-columns:1fr}.hero .lead{font-size:1.04rem}.mode .copy{padding:1rem}.hero .cta{margin-top:1rem}}
+[data-lang="ko"] [lang="en"],[data-lang="en"] [lang="ko"]{display:none!important}
 </style>
 </head>
 <body>
@@ -31,24 +39,40 @@ section.gallery{padding:1.8rem 0 3.5rem}h2{font-size:clamp(1.7rem,4vw,2.8rem);li
 <nav class="lang" aria-label="Language / 언어"><a data-select="ko" href="?lang=ko">한국어</a><a data-select="en" href="?lang=en">English</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<section class="hero">
-<div>
-<p class="kicker">POCKET PUZZLE · PUZZLE LAB</p>
-<h1 lang="ko">포켓 퍼즐<small>끝말잇기</small></h1>
-<h1 lang="en">Pocket Puzzle<small>Word Chain</small></h1>
-<p class="lead" lang="ko">사과의 ‘과’로 시작하는 단어, 뭐가 떠오르세요? 마지막 글자를 받아 컴퓨터와 한 단어씩 이어 보세요.</p>
-<p class="lead" lang="en">Drawer ends in R. Could you follow it with river? Take turns with the computer and start each word with the last letter of the previous one.</p>
-<p class="sub" lang="ko">한국어와 영어로 즐길 수 있어요. 한 판에서 같은 단어는 다시 쓸 수 없고, 막히면 힌트나 되돌리기를 쓸 수 있어요.</p>
-<p class="sub" lang="en">Play in Korean or English. No repeats within a round. If you get stuck, try a hint or undo your last move.</p>
-<a class="cta" href="#screens"><span lang="ko">실제 플레이 화면 보기</span><span lang="en">See gameplay screenshots</span></a>
-</div>
-<figure><a class="art" href="./puzzle-assets/wordchain/chain.webp"><img src="./puzzle-assets/wordchain/cover.webp" alt="자석의 마지막 글자 석이 강조된 끝말잇기 / The game highlights the last syllable" width="535" height="936" fetchpriority="high"></a><figcaption class="artcap"><span lang="ko">R78 최신 웹판에서 직접 플레이한 끝말잇기 화면입니다.</span><span lang="en">Captured while playing Word Chain in the latest R78 web build.</span></figcaption></figure>
+<section class="hero" aria-labelledby="puzzle-title">
+<p class="kicker">POCKET SERIES / PUZZLE</p>
+<h1 id="puzzle-title"><span lang="ko">포켓 퍼즐</span><span lang="en">Pocket Puzzle</span></h1>
+<p class="lead" lang="ko">사과 다음엔 무슨 단어를 이을까요? 밤하늘의 달을 건지려면 어느 별부터 고를까요? 글자와 별, 서로 다른 두 가지 퍼즐을 만나보세요.</p>
+<p class="lead" lang="en">What word comes after “drawer”? Which stars will help you collect a crescent? Meet two very different ways to solve a puzzle.</p>
+<a class="cta" href="#modes"><span lang="ko">게임별 소개 보기</span><span lang="en">Meet the games</span></a>
 </section>
-<section class="gallery" id="screens"><h2><span lang="ko">끝말잇기 실제 플레이</span><span lang="en">Word Chain gameplay</span></h2><p class="section-sub"><span lang="ko">최신 R78 웹판에서 한국어 첫판을 마치고, 영어 모드에서도 단어를 이었어요. 이미지를 누르면 크게 열려요.</span><span lang="en">The latest R78 web build in action: a complete Korean round and a real turn in English. Open any image to enlarge it.</span></p><div class="gallery-grid"><figure class="tile"><a href="./puzzle-assets/wordchain/how.webp"><img src="./puzzle-assets/wordchain/how.webp" alt="01. 마지막 글자부터 / 01. Start with the last letter" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">01. 마지막 글자부터</strong><strong lang="en">01. Start with the last letter</strong><span lang="ko">사과의 마지막 글자 ‘과’에서 시작해요.</span><span lang="en">The tutorial shows how each last letter starts the next word.</span></figcaption></figure>
+<div class="mode-grid" id="modes">
+<article class="mode">
+<div class="copy">
+<span class="tag" lang="ko">단어 퍼즐 · 한국어 / 영어</span><span class="tag" lang="en">WORD PUZZLE · KOREAN / ENGLISH</span>
+<h2><span lang="ko">끝말잇기</span><span lang="en">Word Chain</span></h2>
+<p lang="ko">사과 → 과자 → 자동차. 앞 단어의 마지막 글자로 시작하는 단어를 입력하고, 컴퓨터와 번갈아 이어가요. 같은 단어는 한 판에 한 번만 쓸 수 있어요.</p>
+<p lang="en">Drawer → river → rain. Take turns with the computer, starting each new word with the last letter of the previous one. Each word can be used only once per round.</p>
+<a class="jump" href="#screens"><span lang="ko">첫 판 플레이 보기</span><span lang="en">See the first round</span></a>
+</div>
+<div class="shot"><img src="./puzzle-assets/wordchain/chain.webp" alt="끝말잇기 실제 게임 화면 / Word Chain gameplay" width="1363" height="936" fetchpriority="high"></div>
+</article>
+<article class="mode">
+<div class="copy">
+<span class="tag" lang="ko">별자리 퍼즐 · 웹판 미리보기</span><span class="tag" lang="en">CONSTELLATION PUZZLE · WEB PREVIEW</span>
+<h2><span lang="ko">별매듭</span><span lang="en">Starweave</span></h2>
+<p lang="ko">별을 골라 삼각형을 만들고 그 안의 달을 건져요. 한 수를 두면 별의 자리가 바뀌니, 다음 달을 건질 길까지 생각해 보세요.</p>
+<p lang="en">Choose stars to form a triangle and collect the crescent inside. The stars shift after a move, so plan how you’ll reach the next crescent.</p>
+<a class="jump" href="#starweave"><span lang="ko">달을 건지는 장면 보기</span><span lang="en">See a crescent being collected</span></a>
+</div>
+<div class="shot"><img src="./puzzle-assets/moon-collected.webp" alt="별을 이은 삼각형이 초승달을 감싼 장면 / A triangle of stars surrounds a crescent" width="1363" height="936" loading="lazy"></div>
+</article>
+</div>
+<section class="gallery" id="screens"><h2><span lang="ko">끝말잇기 실제 플레이</span><span lang="en">Word Chain gameplay</span></h2><p class="section-sub"><span lang="ko">웹판에서 한국어 첫판을 마치고, 영어 모드에서도 단어를 이었어요. 이미지를 누르면 크게 열려요.</span><span lang="en">The web build in action: a complete Korean round and a real turn in English. Open any image to enlarge it.</span></p><div class="gallery-grid"><figure class="tile"><a href="./puzzle-assets/wordchain/how.webp"><img src="./puzzle-assets/wordchain/how.webp" alt="01. 마지막 글자부터 / 01. Start with the last letter" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">01. 마지막 글자부터</strong><strong lang="en">01. Start with the last letter</strong><span lang="ko">사과의 마지막 글자 ‘과’에서 시작해요.</span><span lang="en">The tutorial shows how each last letter starts the next word.</span></figcaption></figure>
 <figure class="tile"><a href="./puzzle-assets/wordchain/chain.webp"><img src="./puzzle-assets/wordchain/chain.webp" alt="02. 컴퓨터와 한 단어씩 / 02. Take turns with the computer" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">02. 컴퓨터와 한 단어씩</strong><strong lang="en">02. Take turns with the computer</strong><span lang="ko">과자와 석탄을 이은 뒤, 이제 ‘다’ 차례예요.</span><span lang="en">After two Korean words, the last syllable sets up the next turn.</span></figcaption></figure>
 <figure class="tile"><a href="./puzzle-assets/wordchain/result.webp"><img src="./puzzle-assets/wordchain/result.webp" alt="03. 세 번 이어 첫판 완료 / 03. Clear the round in three moves" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">03. 세 번 이어 첫판 완료</strong><strong lang="en">03. Clear the round in three moves</strong><span lang="ko">다람쥐로 세 번째 수를 마쳐 별 세 개를 받았어요.</span><span lang="en">The first Korean round ended with three words and three stars.</span></figcaption></figure>
 <figure class="tile"><a href="./puzzle-assets/wordchain/english.webp"><img src="./puzzle-assets/wordchain/english.webp" alt="04. 영어로도 한 판 / 04. Play in English, too" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">04. 영어로도 한 판</strong><strong lang="en">04. Play in English, too</strong><span lang="ko">영어 모드에서도 실제로 drawer → river를 이었어요.</span><span lang="en">The English dictionary accepted river after drawer.</span></figcaption></figure></div></section><section class="gallery" id="starweave">
-<h2><span lang="ko">이전 R78 미리보기: 별매듭</span><span lang="en">From the earlier R78 preview: Starweave</span></h2>
+<h2><span lang="ko">별매듭 실제 플레이</span><span lang="en">Starweave gameplay preview</span></h2>
 <p class="section-sub"><span lang="ko">웹 빌드에서 달 두 개를 두 수 만에 건진 실제 플레이입니다. 이미지를 누르면 크게 열려요.</span><span lang="en">Two crescents in two moves, captured from the web build. Open any image to enlarge it.</span></p>
 <div class="gallery-grid">
 <figure class="tile"><a href="./puzzle-assets/first-board.webp"><img src="./puzzle-assets/first-board.webp" alt="첫 별매듭 보드 / First Starweave board" width="1363" height="936" loading="lazy"></a><figcaption><strong lang="ko">01. 같은 모양의 별을 찾아요</strong><strong lang="en">01. Find matching stars</strong><span lang="ko">두 초승달을 보고 먼저 건질 달을 골라요.</span><span lang="en">Look at both crescents and choose which one to collect first.</span></figcaption></figure>
@@ -58,10 +82,10 @@ section.gallery{padding:1.8rem 0 3.5rem}h2{font-size:clamp(1.7rem,4vw,2.8rem);li
 </div>
 </section>
 <div class="notice">
-<div lang="ko"><p>출시 준비 중</p><p>이 페이지는 게임 소개입니다. Android 출시 후 <strong>플레이스토어에서 검색하세요.</strong></p></div>
-<div lang="en"><p>In development</p><p>This is a game preview. Search for Pocket Puzzle on Google Play after release.</p></div>
+<div lang="ko"><p>Android 비공개 베타 진행 중</p><p>초대받은 테스터는 <a href="https://play.google.com/apps/testing/com.pocketplay.puzzle">Google Play 베타 참여 페이지</a>에서 참여할 수 있어요. 정식 출시 후 <strong>플레이스토어에서 검색하세요.</strong></p></div>
+<div lang="en"><p>Android closed beta is underway</p><p>Invited testers can join on the <a href="https://play.google.com/apps/testing/com.pocketplay.puzzle">Google Play beta page</a>. Search for Pocket Puzzle on Google Play after public release.</p></div>
 </div>
 </main>
-<footer><div class="wrap"><a lang="ko" href="./?lang=ko">포켓 시리즈로 돌아가기</a><a lang="en" href="./en.html?lang=en">Back to Pocket Series</a><a lang="ko" href="./privacy/">개인정보처리방침</a><a lang="en" href="./privacy/#en">Privacy policy</a></div></footer>
+<footer><div class="wrap"><a lang="ko" href="./?lang=ko">포켓 시리즈로 돌아가기</a><a lang="en" href="./en.html?lang=en">Back to Pocket Series</a><a lang="ko" href="./privacy/puzzle.html">개인정보처리방침</a><a lang="en" href="./privacy/puzzle.html#en">Privacy policy</a></div></footer>
 </body>
 </html>
