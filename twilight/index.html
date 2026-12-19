@@ -1,0 +1,2876 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>포켓 황혼원정 · 아스텔</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffd996;--ivory:#fff4dd;--edge:#c5a06a85;--bg:#101428;--night:#15182b;--t:var(--gold);--title:Georgia,"Batang",serif;font:15px/1.45 "Malgun Gothic",sans-serif}
+body{margin:0;color:var(--ivory);background:#050712;overscroll-behavior:none;user-select:none}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.05em}
+p{line-height:1.7;color:#e3e4f6;margin:12px 0;font-size:.95rem;white-space:pre-line;word-break:keep-all}
+b,strong{font-weight:700}
+button{font:inherit;color:inherit;background:linear-gradient(#252a40ed,#131628ed);border:1px solid var(--edge);border-radius:6px;cursor:pointer;font-weight:700;padding:9px 10px;touch-action:manipulation;min-height:42px;position:relative;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(1.35)}button:focus-visible{outline:2px solid var(--gold)}
+main,#film{isolation:isolate;width:min(100vw,540px);height:100dvh;min-height:490px;position:relative;margin:auto;overflow:hidden;container-type:size}
+#stage{position:absolute;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-y:auto;scrollbar-width:none}
+#sky{background:url(asset-1.png) center 20%/cover no-repeat;position:absolute;inset:0;z-index:-2}
+#sky:after{content:'';position:absolute;inset:0;background:linear-gradient(#100c240d,#10102015 40%,#0b1026bf 80%,#080b19)}
+main[data-act="1"] #sky{filter:hue-rotate(-40deg)}
+main[data-act="2"] #sky{filter:saturate(1.7) hue-rotate(-22deg)}
+.portrait{position:absolute;display:block;top:0;left:0;width:100%;background-repeat:no-repeat;pointer-events:none}
+.hero-art{background-image:url(asset-2.png);background-size:300% 200%;aspect-ratio:2/3}
+.enemy-art{background-image:url(asset-3.png);background-size:400% 400%;aspect-ratio:1}
+.title{text-align:center;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.logotype{margin-top:10cqh;text-shadow:0 2px 5px #000,0 0 12px #3c1420;color:#ffdfab;line-height:1.2}
+.logotype small{font:700 2.7cqw Georgia;letter-spacing:.15em}
+.logotype h1{font-size:min(13.8cqw,7.4cqh);letter-spacing:.045em;color:#fff5dc;margin:5px 0 7px}
+.logotype div{font:600 3.4cqw var(--title);letter-spacing:.08em}
+.roll{display:flex;height:34cqh;transform:skewY(-6deg);margin:3cqh -2cqw 0;border-block:1px solid #ffe5adcf;box-shadow:0 0 36px #ffb54d66;background:#0008}
+.roll>div{flex:1;position:relative;overflow:hidden;border-right:1px solid #e3ca8c9c}
+.roll .portrait{width:auto;height:116%;left:50%;top:-7%;transform:translateX(-50%) skewY(6deg)}
+.roll>div:nth-child(2n){transform:translateY(1.6cqh)}
+.roll:after{content:'';position:absolute;inset:0 0 -2cqh;background:linear-gradient(transparent 65%,#08091cea)}
+.titlefoot{background:linear-gradient(transparent,#080a18 60%);padding:0 8% max(12px,3cqh)}
+.titlefoot p{font:600 clamp(13px,3.8cqw,19px)/1.6 var(--title);text-shadow:0 2px 5px black;margin:0 0 2cqh}
+.primary,.end,.linked,.use{color:#341f15;background:linear-gradient(112deg,#c88c44,#ffe8b7 42%,#efbd70 85%,#d39453);border:1px solid #ffe8b0;box-shadow:inset 0 0 0 3px #95572455,0 3px 15px #0005;font-weight:800}
+.primary{width:100%;height:clamp(46px,7cqh,62px);font-size:1.18rem;letter-spacing:.05em}
+.foot,.modes{display:flex;gap:7px;margin:10px 0}
+.foot button,.modes button{flex:1;min-width:0;font-size:.92rem}
+.foot .primary{height:auto}
+.titlefoot .foot button,.bare,header button{color:#fff2d9;background:none;border:0;font-size:.92rem}
+.page{background:linear-gradient(#0c0c1ec9,#090c1ebd 45%,#080b18);padding-bottom:8px}
+.map,.camp{background:linear-gradient(#090b1bc9,transparent 42%,#090b1ce3 61%,#090b1c)}
+.pad{padding:0 4% 14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:2px;text-align:center;background:#090c1ccd;border-bottom:1px solid var(--edge);font-size:clamp(12px,3.5cqw,16px);color:var(--gold);min-height:40px}
+header button{font-size:inherit;min-height:38px;padding:6px 9px}
+.center{text-align:center;font-size:.85rem}
+.on{background:#62472d;color:#ffe5a5;border-color:var(--gold)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.member{aspect-ratio:2/3;overflow:hidden;padding:0}
+.member span,.member em,.item span,.strip span{display:block}
+.member span{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#080a1cee 42%);padding:20px 0 6px}
+.member small{font-size:clamp(10px,2.8cqw,13px);display:block}
+.member em,.handcard em{position:absolute;top:0;left:0;min-width:25px;font-style:normal;color:#ffdc97;background:#101427ed;border-radius:0 0 9px 0;padding:3px;font-size:.83rem}
+.picked{border-color:#ffeab7;box-shadow:0 0 9px #ffc26580}.picked em{background:var(--gold);color:#452410}
+.sealed .portrait,.ko{filter:grayscale(1) brightness(.52)}
+.mini{position:relative;display:inline-block;flex:none;width:44px;height:44px;border:1px solid var(--edge);border-radius:50%;overflow:hidden;vertical-align:middle}
+.mini+.mini{margin-left:-16px}
+.wide,.item{width:100%;margin-top:8px;min-height:54px}
+.item{display:flex;align-items:center;gap:9px;text-align:left}
+.item span:last-of-type{flex:1}
+.item small,.strip small{display:block;color:#c3c8df;font-weight:400;margin-top:2px}
+.item b,.gold,.page h2,.storybox small,dialog h2{color:var(--gold)}
+.page h2{margin:18px 0 8px;font-size:1.33rem}
+.strip{display:flex;justify-content:space-between;padding:10px 5px;background:#100e1ebb;border-bottom:1px solid var(--edge)}
+.strip>div{display:flex;align-items:center;gap:4px;font-weight:bold;font-size:clamp(11px,3.2cqw,15px)}
+.strip .mini{width:10cqw;height:10cqw;max-width:46px;max-height:46px}
+.track{display:flex;margin:12px auto;justify-content:space-evenly;background:#0c0e20eb;border-block:1px solid var(--edge);padding:10px 0;color:#989bb2}
+.track span{font:600 1rem Georgia;text-align:center}
+.track small{display:block;font:500 clamp(10px,2.8cqw,13px) sans-serif;margin-top:6px}
+.track .here,.past{color:var(--gold)}.track .here{filter:drop-shadow(0 0 4px gold);border-bottom:2px solid}
+.horizon{display:flex;justify-content:space-between;margin-top:16cqh;padding:7px;background:#0e1020ce;color:var(--gold)}
+.story{display:flex;justify-content:flex-end;flex-direction:column}
+.storypic{position:absolute;inset:0;overflow:hidden;z-index:-1}
+.storybox{background:linear-gradient(transparent,#080b1beb 18%,#0b0b1a 70%);padding:15cqh 7% 2cqh;text-align:center}
+.storybox h2{margin:10px 0;font-size:clamp(20px,6cqw,30px)}
+.storybox p{min-height:10cqh;margin:2cqh auto;font-size:clamp(14px,3.8cqw,18px)}
+dialog{width:min(92vw,430px);max-height:86dvh;overflow:auto;border:1px solid #ddb57c;border-radius:12px;background:linear-gradient(150deg,#22213b,#0c0e1c);color:var(--ivory);box-shadow:0 18px 60px #000c;padding:16px}
+dialog::backdrop{background:#060618cb}dialog h2{margin-bottom:14px}dialog .foot{position:sticky;bottom:-16px;background:#0e1020;padding:9px 0;margin-bottom:0}
+.bust,.duo{position:relative;overflow:hidden;aspect-ratio:5/3;margin:0 auto 12px}
+.bust .portrait{top:-24%}.duo .portrait{width:50%}.duo .portrait:last-child{left:50%}
+#message{position:absolute;z-index:30;left:50%;top:7%;transform:translateX(-50%);width:max-content;max-width:94%;padding:8px 14px;color:#fff2cc;background:#17152bf5;border:1px solid #e4b15e;border-radius:10px;font-size:13px;text-align:center;pointer-events:none}
+.combat{display:grid;grid-template-rows:6% 24% 5% 23% 7% 9% 18% 8%;background:linear-gradient(#080d22bd,#120b24a6 35%,#0a0d20e8 57%,#070917);font-size:clamp(11px,min(3.4cqw,1.95cqh),16px);overflow:hidden!important}
+.combat header{min-height:0}.combat button{padding:0;min-height:0;font-size:inherit}.combat header button{padding:0 11px;height:100%}
+#foes,#party,#hand,.middle,.linkbar,footer,#tip,.pets{display:flex;align-items:center;justify-content:center;gap:2cqw;min-height:0}
+.foe,.unit,.handcard{display:flex;flex-direction:column;align-items:stretch;max-height:100%;background:linear-gradient(#15132c,#171628);flex:none}
+#foes{padding:6px 2% 2px}
+.foe{height:96%;width:min(30%,17cqh);border-color:#a790c3;border-radius:28% 28% 6px 6px;background:#160f24}
+.foe:only-child{width:min(42%,22cqh)}
+.foe.target,.foe.hover{border-color:#ffd480;box-shadow:0 0 12px #ffae566b}
+.foe.hover{filter:brightness(1.6)}
+.many .foe{width:18%;height:auto;border-radius:6px}
+.intent{position:relative;z-index:1;color:#ffe6da;background:#521f2a;border:1px solid #c27a6b;border-radius:5px;font-size:.92em;line-height:1.5}
+.foepic,.unitpic,.panelart{display:block;position:relative;overflow:hidden;flex:1}
+.glyph{position:absolute;top:50%;left:0;width:100%;aspect-ratio:1;transform:translateY(-50%);background-image:url(asset-4.png);background-size:400% 400%}
+.panelart{background:radial-gradient(var(--t),#0d1020 80%);max-height:17cqw}
+.handcard{justify-content:space-between}
+.foe{justify-content:center}
+.foe .foepic{max-height:none}
+.foe .foepic .portrait{min-height:100%;aspect-ratio:1}
+.map .item .mini+.mini{margin-left:-20px}
+.map .item{font-size:.92rem}
+.foepic{max-height:29cqw}.foepic .portrait{top:50%;transform:translateY(-50%)}
+.many .foepic{aspect-ratio:1;flex:none}
+.foepic b,.unitpic b{display:none;position:absolute;inset:auto 0 0;font-size:.84em;background:#251031db;color:#ffdf9d}
+.foepic b:not(:empty),.unitpic b:not(:empty){display:block}
+.ename{font-size:.9em;line-height:1.3;margin:2px 0}
+.health{display:block;position:relative;background:#2b1827;height:1.3em;border-radius:3px;overflow:hidden;line-height:1.3}
+.health i{position:absolute;inset:0;background:linear-gradient(90deg,#9f2d46,#e66a63)}
+.health b{position:relative;font:700 .95em/1.25 sans-serif;text-shadow:0 1px 3px black}
+.middle{justify-content:space-between;padding:0 4%;background:#0b0c1dc9;color:#d3d9ed}
+.middle #barrier{font-weight:700;color:#94e5ff}
+.pets small{color:#bcefb9}
+#party{padding:5px 3%}
+.unit{flex:1;height:100%;border-color:var(--t);background:#0c0f1b}
+.unitpic{border-radius:5px 5px 0 0}
+.unitpic strong{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#070924);padding-top:10px;color:var(--t);font:700 1.06em var(--title);line-height:1.45}
+.unitpic b{inset:0 0 auto auto;background:#151226ed;padding:1px 4px;color:var(--gold)}
+.unit small{font-size:.92em;line-height:1.65;color:#ded4be}
+.unit .health i{background:linear-gradient(90deg,#155e5e,#389982)}
+.lit,.a1{box-shadow:0 0 10px var(--t)}
+.a2 .portrait,.a1 .portrait{filter:saturate(1.35) brightness(1.12)}
+.a2{box-shadow:0 0 13px var(--t);outline:2px double #ffdc75}
+.linkbar{padding:0 3%;background:#151427cc}
+.linkbar button{height:78%;line-height:1.2;width:32%;font-size:.95em}
+.meter{flex:1;color:var(--gold)}
+.meter div{height:7px;background:#060719;border:1px solid #786247;border-radius:5px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#b17334,#ffe199);box-shadow:0 0 8px #ffa12d}
+#tip{padding:0 4%;line-height:1.4;text-align:center;color:#f5ecdc;word-break:keep-all}
+#tip b{color:var(--gold)}
+#tip button{height:75%;width:18%;flex:none}
+#hand{overflow-x:auto;overflow-y:hidden;justify-content:safe center;scrollbar-width:none;gap:1.1cqw;padding:3px 2%}
+.handcard{height:96%;width:18%;border-color:var(--t);touch-action:pan-x;overflow:hidden;text-align:center;line-height:1.15}
+.handcard b{font-size:.93em;min-height:2.3em;display:grid;place-items:center;word-break:normal}
+.handcard small{color:var(--t);font-size:.86em;padding-bottom:3px}
+.handcard em{color:#d6ebff;border-right:1px solid #729dc8;border-bottom:1px solid #729dc8;min-width:1.5em;font-size:1em;padding:2px;background:#123556}
+.handcard.dim{filter:brightness(.62)}
+.handcard.selected,.guided{box-shadow:0 0 9px #fff3a2;border:2px solid #ffea94}
+footer{justify-content:space-between;padding:0 3%;border-top:1px solid var(--edge)}
+footer b{font-size:1.16em;color:#abddff}footer button{height:80%;width:31%}
+footer button.end{font-size:1.08em}
+#film{position:fixed;inset:0;z-index:80;overflow:hidden;background:#080a1c}
+.cut,.flair,.caption{position:absolute;inset:0}
+.cut{background:#070a1a}
+.upper{clip-path:polygon(0 0,100% 0,100% 33%,0 66%)}
+.lower{clip-path:polygon(0 66%,100% 33%,100% 100%,0 100%)}
+.lower .portrait{top:auto;bottom:-9%}
+.moon .cut{background:url(asset-5.png) center center/100% 100% no-repeat}
+.flair{top:49%;height:4px;transform:rotate(-33deg) scaleX(1.6);background:#fff;box-shadow:0 0 24px 12px #8188ff}
+.caption{inset:43% 0 auto;background:linear-gradient(90deg,#0a092480,#0b091fee,#0a092480);padding:3cqh 0;text-align:center;color:white;text-shadow:0 0 8px #616eff}
+.caption h1{font:700 8cqw var(--title)}
+.caption small{letter-spacing:.18em;color:#ffdfa8}
+.fx,.amount{position:fixed;z-index:12;pointer-events:none;translate:-50% -50%;border-radius:50%}
+.slash,.trail{height:6px;width:130px;background:white;box-shadow:0 0 8px 4px currentColor,0 0 16px currentColor}
+.ring{width:87px;height:87px;border:3px solid white;box-shadow:0 0 11px currentColor,inset 0 0 11px currentColor}
+.spark{width:3px;height:14px;background:currentColor;box-shadow:0 0 4px currentColor}
+.amount{font:bold 24px Georgia,sans-serif;text-shadow:0 2px 2px #000,0 0 5px #000,1px 0 2px black;white-space:nowrap;z-index:20}
+@media(prefers-reduced-motion:no-preference){
+ .upper{animation:enter .46s ease-out both}.lower{animation:enter .48s .1s ease-out both;--dir:100%}
+ .flair{animation:shine .75s .38s both}.caption{animation:appear .4s .65s both}
+ .amount{animation:rise .68s both}.guided,.linked{animation:light .8s alternate infinite}
+ @keyframes rise{from{transform:scale(.65)}25%{transform:translateY(-8px) scale(1.3)}to{transform:translateY(-35px);opacity:0}}
+ @keyframes light{to{filter:brightness(1.25);box-shadow:0 0 12px #ffc267}}
+ @keyframes enter{from{transform:translateX(var(--dir,-100%))}to{transform:translateX(0)}}
+ @keyframes shine{from{opacity:0}50%{opacity:1}to{opacity:0}}
+ @keyframes appear{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
+}
+@container (max-height:690px){.team{gap:6px}.member{aspect-ratio:.8}.member b{font-size:13px}.pad p{font-size:13px;margin:7px 0}.horizon{margin-top:9cqh}.foot button{font-size:12px}.combat header{min-height:0}.handcard b{font-size:10px}.combat #party{padding-block:2px}.logotype{margin-top:8cqh}.storybox p{min-height:0}.intent,.ename{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<div id="sky"></div>
+<section id="stage"></section>
+<aside id="message" hidden role="status"></aside>
+</main>
+<dialog id="panel"></dialog>
+<div id="film" hidden></div>
+<script>
+'use strict';
+const Book={
+ "cards": [
+  {
+   "id": 0,
+   "owner": 0,
+   "name": "방패 가격",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "피해 6, 방벽 4",
+   "fx": {
+    "d": 6,
+    "b": 4
+   }
+  },
+  {
+   "id": 1,
+   "owner": 0,
+   "name": "성벽",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "방벽 7",
+   "fx": {
+    "b": 7
+   }
+  },
+  {
+   "id": 2,
+   "owner": 0,
+   "name": "도전의 외침",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "방벽 4, 도발 2턴",
+   "fx": {
+    "b": 4,
+    "ta": 2
+   }
+  },
+  {
+   "id": 3,
+   "owner": 0,
+   "name": "정의의 일격",
+   "cost": 2,
+   "rank": "시작",
+   "desc": "피해 10",
+   "fx": {
+    "d": 10
+   }
+  },
+  {
+   "id": 4,
+   "owner": 0,
+   "name": "반격 자세",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "방벽 5, 반격 3",
+   "fx": {
+    "b": 5,
+    "ret": 3
+   }
+  },
+  {
+   "id": 5,
+   "owner": 0,
+   "name": "빛의 검격",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 8",
+   "fx": {
+    "d": 8
+   }
+  },
+  {
+   "id": 6,
+   "owner": 0,
+   "name": "방진",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "방벽 12",
+   "fx": {
+    "b": 12
+   }
+  },
+  {
+   "id": 7,
+   "owner": 0,
+   "name": "수호 서약",
+   "cost": 0,
+   "rank": "일반",
+   "desc": "방벽 4",
+   "fx": {
+    "b": 4
+   }
+  },
+  {
+   "id": 8,
+   "owner": 0,
+   "name": "성광 베기",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "적 전체 피해 6",
+   "fx": {
+    "ao": 6
+   }
+  },
+  {
+   "id": 9,
+   "owner": 0,
+   "name": "굳건한 의지",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "방벽 6, 카드 1장 뽑기",
+   "fx": {
+    "b": 6,
+    "draw": 1
+   }
+  },
+  {
+   "id": 10,
+   "owner": 0,
+   "name": "성채",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "방벽 14, 반격 4",
+   "fx": {
+    "b": 14,
+    "ret": 4
+   }
+  },
+  {
+   "id": 11,
+   "owner": 0,
+   "name": "심판",
+   "cost": 3,
+   "rank": "희귀",
+   "desc": "피해 17",
+   "fx": {
+    "d": 17
+   }
+  },
+  {
+   "id": 12,
+   "owner": 0,
+   "name": "신성 방벽",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "방벽 10, 영웅 전원 회복 3",
+   "fx": {
+    "b": 10,
+    "heal": 3
+   }
+  },
+  {
+   "id": 13,
+   "owner": 0,
+   "name": "반격의 성흔",
+   "cost": 1,
+   "rank": "희귀",
+   "desc": "반격 6, 도발 1턴",
+   "fx": {
+    "ret": 6,
+    "ta": 1
+   }
+  },
+  {
+   "id": 14,
+   "owner": 0,
+   "name": "불굴",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "방벽 20, 반격 5, 도발 2턴",
+   "fx": {
+    "b": 20,
+    "ret": 5,
+    "ta": 2
+   }
+  },
+  {
+   "id": 15,
+   "owner": 0,
+   "name": "성검 해방",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "피해 12, 방벽 절반만큼 추가 피해",
+   "fx": {
+    "d": 12,
+    "bash": 1
+   }
+  },
+  {
+   "id": 16,
+   "owner": 1,
+   "name": "저주의 속삭임",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "피해 3, 저주 2",
+   "fx": {
+    "d": 3,
+    "curse": 2
+   }
+  },
+  {
+   "id": 17,
+   "owner": 1,
+   "name": "암흑 화살",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "피해 7",
+   "fx": {
+    "d": 7
+   }
+  },
+  {
+   "id": 18,
+   "owner": 1,
+   "name": "쇠약",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "저주 3",
+   "fx": {
+    "curse": 3
+   }
+  },
+  {
+   "id": 19,
+   "owner": 1,
+   "name": "그림자 폭발",
+   "cost": 2,
+   "rank": "시작",
+   "desc": "적 전체 피해 5",
+   "fx": {
+    "ao": 5
+   }
+  },
+  {
+   "id": 20,
+   "owner": 1,
+   "name": "역병 구름",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "적 전체 피해 2, 적 전체 저주 2",
+   "fx": {
+    "ao": 2,
+    "cloud": 2
+   }
+  },
+  {
+   "id": 21,
+   "owner": 1,
+   "name": "저주 폭발",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "모든 적의 저주를 터뜨려 저주×3 피해",
+   "fx": {
+    "nova": 3
+   }
+  },
+  {
+   "id": 22,
+   "owner": 1,
+   "name": "영혼 흡수",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 5, 가장 다친 영웅 회복 3",
+   "fx": {
+    "d": 5,
+    "mend": 3
+   }
+  },
+  {
+   "id": 23,
+   "owner": 1,
+   "name": "흑염",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "피해 10",
+   "fx": {
+    "d": 10
+   }
+  },
+  {
+   "id": 24,
+   "owner": 1,
+   "name": "불길한 예언",
+   "cost": 0,
+   "rank": "일반",
+   "desc": "저주 1, 카드 1장 뽑기",
+   "fx": {
+    "curse": 1,
+    "draw": 1
+   }
+  },
+  {
+   "id": 25,
+   "owner": 1,
+   "name": "공포",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "저주 2, 적 1명 기절",
+   "fx": {
+    "curse": 2,
+    "stun": 1
+   }
+  },
+  {
+   "id": 26,
+   "owner": 1,
+   "name": "멸망의 낙인",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "저주 5",
+   "fx": {
+    "curse": 5
+   }
+  },
+  {
+   "id": 27,
+   "owner": 1,
+   "name": "연쇄 저주",
+   "cost": 1,
+   "rank": "희귀",
+   "desc": "적 전체 저주 3",
+   "fx": {
+    "cloud": 3
+   }
+  },
+  {
+   "id": 28,
+   "owner": 1,
+   "name": "어둠의 계약",
+   "cost": 1,
+   "rank": "희귀",
+   "desc": "자기 체력 3 소모, 카드 1장 뽑기, 이번 턴 마나 +2",
+   "fx": {
+    "pay": 3,
+    "draw": 1,
+    "mana": 2
+   }
+  },
+  {
+   "id": 29,
+   "owner": 1,
+   "name": "공허 폭발",
+   "cost": 3,
+   "rank": "희귀",
+   "desc": "적 전체 피해 9",
+   "fx": {
+    "ao": 9
+   }
+  },
+  {
+   "id": 30,
+   "owner": 1,
+   "name": "종말의 주문",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "모든 적의 저주를 터뜨려 저주×5 피해",
+   "fx": {
+    "nova": 5
+   }
+  },
+  {
+   "id": 31,
+   "owner": 1,
+   "name": "흑마도서",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "적 전체 저주 4, 카드 1장 뽑기",
+   "fx": {
+    "cloud": 4,
+    "draw": 1
+   }
+  },
+  {
+   "id": 32,
+   "owner": 2,
+   "name": "단검",
+   "cost": 0,
+   "rank": "시작",
+   "desc": "피해 5",
+   "fx": {
+    "d": 5
+   }
+  },
+  {
+   "id": 33,
+   "owner": 2,
+   "name": "쌍검",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "피해 4×2회",
+   "fx": {
+    "d": 4,
+    "hits": 2
+   }
+  },
+  {
+   "id": 34,
+   "owner": 2,
+   "name": "표식",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "피해 4, 표식",
+   "fx": {
+    "d": 4,
+    "mark": 1
+   }
+  },
+  {
+   "id": 35,
+   "owner": 2,
+   "name": "그림자 걸음",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "표식, 카드 2장 뽑기",
+   "fx": {
+    "mark": 1,
+    "draw": 2
+   }
+  },
+  {
+   "id": 36,
+   "owner": 2,
+   "name": "연속 찌르기",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 3×3회",
+   "fx": {
+    "d": 3,
+    "hits": 3
+   }
+  },
+  {
+   "id": 37,
+   "owner": 2,
+   "name": "급소 노리기",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 6, 저주·표식 대상에게 치명(×1.5 추가)",
+   "fx": {
+    "d": 6,
+    "crit": 1
+   }
+  },
+  {
+   "id": 38,
+   "owner": 2,
+   "name": "독 묻은 칼날",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 3, 출혈 3",
+   "fx": {
+    "d": 3,
+    "bleed": 3
+   }
+  },
+  {
+   "id": 39,
+   "owner": 2,
+   "name": "연막",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "방벽 7, 카드 1장 뽑기",
+   "fx": {
+    "b": 7,
+    "draw": 1
+   }
+  },
+  {
+   "id": 40,
+   "owner": 2,
+   "name": "투척 단검",
+   "cost": 0,
+   "rank": "일반",
+   "desc": "피해 2",
+   "fx": {
+    "d": 2
+   }
+  },
+  {
+   "id": 41,
+   "owner": 2,
+   "name": "암살",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "피해 10, 저주·표식 대상에게 치명(×1.5 추가)",
+   "fx": {
+    "d": 10,
+    "crit": 1
+   }
+  },
+  {
+   "id": 42,
+   "owner": 2,
+   "name": "춤추는 칼날",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "피해 3×4회",
+   "fx": {
+    "d": 3,
+    "hits": 4
+   }
+  },
+  {
+   "id": 43,
+   "owner": 2,
+   "name": "처형",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "피해 6, 체력 30% 이하 대상에게 3배",
+   "fx": {
+    "d": 6,
+    "exec": 1
+   }
+  },
+  {
+   "id": 44,
+   "owner": 2,
+   "name": "달그림자",
+   "cost": 1,
+   "rank": "희귀",
+   "desc": "적 전체 표식, 카드 1장 뽑기",
+   "fx": {
+    "massmark": 1,
+    "draw": 1
+   }
+  },
+  {
+   "id": 45,
+   "owner": 2,
+   "name": "치명 연격",
+   "cost": 3,
+   "rank": "희귀",
+   "desc": "피해 5×3회, 저주·표식 대상에게 치명(×1.5 추가)",
+   "fx": {
+    "d": 5,
+    "hits": 3,
+    "crit": 1
+   }
+  },
+  {
+   "id": 46,
+   "owner": 2,
+   "name": "그림자 분신",
+   "cost": 2,
+   "rank": "전설",
+   "desc": "피해 4×4회",
+   "fx": {
+    "d": 4,
+    "hits": 4
+   }
+  },
+  {
+   "id": 47,
+   "owner": 2,
+   "name": "월광 일섬",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "피해 20, 저주·표식 대상에게 치명(×1.5 추가)",
+   "fx": {
+    "d": 20,
+    "crit": 1
+   }
+  },
+  {
+   "id": 48,
+   "owner": 3,
+   "name": "불의 정령",
+   "cost": 2,
+   "rank": "시작",
+   "desc": "불의 정령(4/3) 소환",
+   "fx": {
+    "pet": 1
+   }
+  },
+  {
+   "id": 49,
+   "owner": 3,
+   "name": "물의 정령",
+   "cost": 2,
+   "rank": "시작",
+   "desc": "물의 정령(1/6) 소환, 가장 다친 영웅 회복 2",
+   "fx": {
+    "pet": 2,
+    "mend": 2
+   }
+  },
+  {
+   "id": 50,
+   "owner": 3,
+   "name": "바람의 정령",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "바람의 정령(3/2) 소환",
+   "fx": {
+    "pet": 3
+   }
+  },
+  {
+   "id": 51,
+   "owner": 3,
+   "name": "정령 명령",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "정령이 지금 한 번 더 공격",
+   "fx": {
+    "call": 1
+   }
+  },
+  {
+   "id": 52,
+   "owner": 3,
+   "name": "땅의 정령",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "땅의 정령(3/7) 소환",
+   "fx": {
+    "pet": 4
+   }
+  },
+  {
+   "id": 53,
+   "owner": 3,
+   "name": "정령 강화",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "정령 전체 공격 +2",
+   "fx": {
+    "emp": 2
+   }
+  },
+  {
+   "id": 54,
+   "owner": 3,
+   "name": "원소 화살",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 3, 정령 속성 수마다 +2",
+   "fx": {
+    "d": 3,
+    "elem": 2
+   }
+  },
+  {
+   "id": 55,
+   "owner": 3,
+   "name": "정령의 축복",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "방벽 3, 가장 다친 영웅 회복 4",
+   "fx": {
+    "b": 3,
+    "mend": 4
+   }
+  },
+  {
+   "id": 56,
+   "owner": 3,
+   "name": "불꽃 소용돌이",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "적 전체 피해 4",
+   "fx": {
+    "ao": 4
+   }
+  },
+  {
+   "id": 57,
+   "owner": 3,
+   "name": "정령의 숨결",
+   "cost": 0,
+   "rank": "일반",
+   "desc": "정령 전체 +1/+1",
+   "fx": {
+    "emp": 1,
+    "grow": 1
+   }
+  },
+  {
+   "id": 58,
+   "owner": 3,
+   "name": "원소 융합",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "적 전체 피해 1, 정령 속성 수마다 +4",
+   "fx": {
+    "ao": 1,
+    "elem": 4
+   }
+  },
+  {
+   "id": 59,
+   "owner": 3,
+   "name": "대정령 소환",
+   "cost": 4,
+   "rank": "희귀",
+   "desc": "빛의 정령(6/8) 소환",
+   "fx": {
+    "pet": 5
+   }
+  },
+  {
+   "id": 60,
+   "owner": 3,
+   "name": "정령 군무",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "정령이 지금 두 번 공격",
+   "fx": {
+    "call": 2
+   }
+  },
+  {
+   "id": 61,
+   "owner": 3,
+   "name": "계약의 노래",
+   "cost": 1,
+   "rank": "희귀",
+   "desc": "바람의 정령(2/2) 소환, 카드 1장 뽑기",
+   "fx": {
+    "pet": 6,
+    "draw": 1
+   }
+  },
+  {
+   "id": 62,
+   "owner": 3,
+   "name": "원소 대폭발",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "정령을 모두 거두고 공격력 합×2을 적 전체에",
+   "fx": {
+    "release": 2
+   }
+  },
+  {
+   "id": 63,
+   "owner": 3,
+   "name": "세계수의 가호",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "정령 전체 +3/+3, 영웅 전원 회복 4",
+   "fx": {
+    "emp": 3,
+    "grow": 3,
+    "heal": 4
+   }
+  },
+  {
+   "id": 64,
+   "owner": 4,
+   "name": "피의 검",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "자기 체력 2 소모, 피해 6",
+   "fx": {
+    "pay": 2,
+    "d": 6
+   }
+  },
+  {
+   "id": 65,
+   "owner": 4,
+   "name": "흡혈 베기",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "피해 5, 준 피해의 절반만큼 회복",
+   "fx": {
+    "d": 5,
+    "drain": 1
+   }
+  },
+  {
+   "id": 66,
+   "owner": 4,
+   "name": "혈액 맹세",
+   "cost": 0,
+   "rank": "시작",
+   "desc": "자기 체력 3 소모, 이번 턴 마나 +1",
+   "fx": {
+    "pay": 3,
+    "mana": 1
+   }
+  },
+  {
+   "id": 67,
+   "owner": 4,
+   "name": "진홍 갑주",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "방벽 6",
+   "fx": {
+    "b": 6
+   }
+  },
+  {
+   "id": 68,
+   "owner": 4,
+   "name": "출혈 베기",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 4, 출혈 4",
+   "fx": {
+    "d": 4,
+    "bleed": 4
+   }
+  },
+  {
+   "id": 69,
+   "owner": 4,
+   "name": "광혈",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "자기 체력 4 소모, 피해 12",
+   "fx": {
+    "pay": 4,
+    "d": 12
+   }
+  },
+  {
+   "id": 70,
+   "owner": 4,
+   "name": "피의 연회",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "적 전체 피해 5, 준 피해의 절반만큼 회복",
+   "fx": {
+    "ao": 5,
+    "drain": 1
+   }
+  },
+  {
+   "id": 71,
+   "owner": 4,
+   "name": "흡혈 송곳니",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 6, 준 피해의 절반만큼 회복",
+   "fx": {
+    "d": 6,
+    "drain": 1
+   }
+  },
+  {
+   "id": 72,
+   "owner": 4,
+   "name": "핏빛 방벽",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "자기 체력 3 소모, 방벽 10",
+   "fx": {
+    "pay": 3,
+    "b": 10
+   }
+  },
+  {
+   "id": 73,
+   "owner": 4,
+   "name": "상처 찢기",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "피해 2, 대상 출혈×2 추가 피해",
+   "fx": {
+    "d": 2,
+    "tear": 2
+   }
+  },
+  {
+   "id": 74,
+   "owner": 4,
+   "name": "혈폭",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "피해 4, 대상 출혈×3 추가 피해",
+   "fx": {
+    "d": 4,
+    "tear": 3
+   }
+  },
+  {
+   "id": 75,
+   "owner": 4,
+   "name": "붉은 광란",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "피해 4×3회, 카밀라 체력 절반 이하일 때 피해 1.5배",
+   "fx": {
+    "d": 4,
+    "hits": 3,
+    "fury": 1
+   }
+  },
+  {
+   "id": 76,
+   "owner": 4,
+   "name": "불사",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "방벽 8, 가장 다친 영웅 회복 8",
+   "fx": {
+    "b": 8,
+    "mend": 8
+   }
+  },
+  {
+   "id": 77,
+   "owner": 4,
+   "name": "피의 계약",
+   "cost": 1,
+   "rank": "희귀",
+   "desc": "자기 체력 5 소모, 카드 2장 뽑기, 이번 턴 마나 +1",
+   "fx": {
+    "pay": 5,
+    "draw": 2,
+    "mana": 1
+   }
+  },
+  {
+   "id": 78,
+   "owner": 4,
+   "name": "혈월 강림",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "적 전체 피해 10, 준 피해의 절반만큼 회복",
+   "fx": {
+    "ao": 10,
+    "drain": 1
+   }
+  },
+  {
+   "id": 79,
+   "owner": 4,
+   "name": "영원한 밤의 여왕",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "피해 18, 카밀라 체력 절반 이하일 때 피해 1.5배, 준 피해의 절반만큼 회복",
+   "fx": {
+    "d": 18,
+    "fury": 1,
+    "drain": 1
+   }
+  },
+  {
+   "id": 80,
+   "owner": 5,
+   "name": "시간 가속",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "방벽 3, 카드 1장 뽑기",
+   "fx": {
+    "b": 3,
+    "draw": 1
+   }
+  },
+  {
+   "id": 81,
+   "owner": 5,
+   "name": "모래시계",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "방벽 5, 다음 턴 마나 +1",
+   "fx": {
+    "b": 5,
+    "next": 1
+   }
+  },
+  {
+   "id": 82,
+   "owner": 5,
+   "name": "시간의 화살",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "피해 6",
+   "fx": {
+    "d": 6
+   }
+  },
+  {
+   "id": 83,
+   "owner": 5,
+   "name": "정지",
+   "cost": 1,
+   "rank": "시작",
+   "desc": "적 1명 기절",
+   "fx": {
+    "stun": 1
+   }
+  },
+  {
+   "id": 84,
+   "owner": 5,
+   "name": "되감기",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "방금 쓴 카드를 손으로 되돌리고 이번 턴 비용 -1",
+   "fx": {
+    "back": 1
+   }
+  },
+  {
+   "id": 85,
+   "owner": 5,
+   "name": "미래시",
+   "cost": 0,
+   "rank": "일반",
+   "desc": "카드 1장 뽑기",
+   "fx": {
+    "draw": 1
+   }
+  },
+  {
+   "id": 86,
+   "owner": 5,
+   "name": "시간 압축",
+   "cost": 1,
+   "rank": "일반",
+   "desc": "이번 턴 손패 비용 -1",
+   "fx": {
+    "cheap": 1
+   }
+  },
+  {
+   "id": 87,
+   "owner": 5,
+   "name": "시간 균열",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "피해 5×2회",
+   "fx": {
+    "d": 5,
+    "hits": 2
+   }
+  },
+  {
+   "id": 88,
+   "owner": 5,
+   "name": "시간 왜곡",
+   "cost": 2,
+   "rank": "일반",
+   "desc": "방벽 8, 카드 1장 뽑기",
+   "fx": {
+    "b": 8,
+    "draw": 1
+   }
+  },
+  {
+   "id": 89,
+   "owner": 5,
+   "name": "찰나",
+   "cost": 0,
+   "rank": "일반",
+   "desc": "다음 턴 마나 +1",
+   "fx": {
+    "next": 1
+   }
+  },
+  {
+   "id": 90,
+   "owner": 5,
+   "name": "시간 정지",
+   "cost": 3,
+   "rank": "희귀",
+   "desc": "적 전체 기절",
+   "fx": {
+    "halt": 1
+   }
+  },
+  {
+   "id": 91,
+   "owner": 5,
+   "name": "가속 진형",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "카드 2장 뽑기, 다음 턴 마나 +2",
+   "fx": {
+    "draw": 2,
+    "next": 2
+   }
+  },
+  {
+   "id": 92,
+   "owner": 5,
+   "name": "반복",
+   "cost": 2,
+   "rank": "희귀",
+   "desc": "방금 쓴 카드를 한 번 더 발동",
+   "fx": {
+    "repeat": 1
+   }
+  },
+  {
+   "id": 93,
+   "owner": 5,
+   "name": "과거의 잔상",
+   "cost": 1,
+   "rank": "희귀",
+   "desc": "카드 1장 뽑기, 이번 턴 손패 비용 -1",
+   "fx": {
+    "draw": 1,
+    "cheap": 1
+   }
+  },
+  {
+   "id": 94,
+   "owner": 5,
+   "name": "시간 역행",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "영웅 전원 회복 7",
+   "fx": {
+    "heal": 7
+   }
+  },
+  {
+   "id": 95,
+   "owner": 5,
+   "name": "영겁의 고리",
+   "cost": 3,
+   "rank": "전설",
+   "desc": "카드 3장 뽑기, 다음 턴 마나 +3",
+   "fx": {
+    "draw": 3,
+    "next": 3
+   }
+  }
+ ],
+ "enemies": [
+  {
+   "id": 0,
+   "name": "타락한 종자",
+   "rank": "일반",
+   "hp": 44,
+   "art": 0,
+   "moves": [
+    [
+     "hit",
+     8
+    ],
+    [
+     "hit",
+     10
+    ],
+    [
+     "block",
+     5
+    ]
+   ]
+  },
+  {
+   "id": 1,
+   "name": "망령 기사",
+   "rank": "일반",
+   "hp": 52,
+   "art": 1,
+   "moves": [
+    [
+     "hit",
+     11
+    ],
+    [
+     "block",
+     6
+    ],
+    [
+     "hit",
+     13
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "name": "흑철 창병",
+   "rank": "일반",
+   "hp": 40,
+   "art": 2,
+   "moves": [
+    [
+     "hit",
+     7
+    ],
+    [
+     "hit",
+     7
+    ],
+    [
+     "sweep",
+     6
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "name": "고해 사제",
+   "rank": "일반",
+   "hp": 36,
+   "art": 3,
+   "moves": [
+    [
+     "summon",
+     4
+    ],
+    [
+     "hit",
+     7
+    ],
+    [
+     "up",
+     2
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "name": "망자 병사",
+   "rank": "일반",
+   "hp": 16,
+   "art": 0,
+   "moves": [
+    [
+     "hit",
+     6
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "name": "흑기사 쌍둥이",
+   "rank": "엘리트",
+   "hp": 38,
+   "art": 4,
+   "moves": [
+    [
+     "hit",
+     9
+    ],
+    [
+     "sweep",
+     5
+    ],
+    [
+     "hit",
+     10
+    ],
+    [
+     "up",
+     2
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "name": "타락한 단장 발두르",
+   "rank": "보스",
+   "hp": 115,
+   "art": 5,
+   "moves": [
+    [
+     "hit",
+     10
+    ],
+    [
+     "sweep",
+     7
+    ],
+    [
+     "block",
+     10
+    ],
+    [
+     "hit",
+     14
+    ],
+    [
+     "summon",
+     1
+    ],
+    [
+     "up",
+     3
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "name": "가시 마녀",
+   "rank": "일반",
+   "hp": 60,
+   "art": 6,
+   "moves": [
+    [
+     "sweep",
+     8
+    ],
+    [
+     "hit",
+     11
+    ],
+    [
+     "up",
+     2
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "name": "저주 인형",
+   "rank": "일반",
+   "hp": 44,
+   "art": 7,
+   "moves": [
+    [
+     "weak",
+     1
+    ],
+    [
+     "hit",
+     13
+    ],
+    [
+     "hit",
+     13
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "name": "까마귀 마녀",
+   "rank": "일반",
+   "hp": 56,
+   "art": 8,
+   "moves": [
+    [
+     "hit",
+     10
+    ],
+    [
+     "summon",
+     10
+    ],
+    [
+     "hit",
+     13
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "name": "까마귀",
+   "rank": "일반",
+   "hp": 14,
+   "art": 8,
+   "moves": [
+    [
+     "hit",
+     6
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "name": "늪의 노파",
+   "rank": "일반",
+   "hp": 68,
+   "art": 6,
+   "moves": [
+    [
+     "sweep",
+     7
+    ],
+    [
+     "block",
+     8
+    ],
+    [
+     "hit",
+     15
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "name": "진홍의 백작 부인",
+   "rank": "엘리트",
+   "hp": 88,
+   "art": 9,
+   "moves": [
+    [
+     "hit",
+     13
+    ],
+    [
+     "sweep",
+     7
+    ],
+    [
+     "up",
+     3
+    ],
+    [
+     "hit",
+     15
+    ]
+   ]
+  },
+  {
+   "id": 13,
+   "name": "마녀왕 모르가나",
+   "rank": "보스",
+   "hp": 154,
+   "art": 10,
+   "moves": [
+    [
+     "sweep",
+     8
+    ],
+    [
+     "weak",
+     1
+    ],
+    [
+     "hit",
+     16
+    ],
+    [
+     "summon",
+     8
+    ],
+    [
+     "sweep",
+     10
+    ],
+    [
+     "up",
+     3
+    ]
+   ]
+  },
+  {
+   "id": 14,
+   "name": "지옥 사냥개",
+   "rank": "일반",
+   "hp": 64,
+   "art": 11,
+   "moves": [
+    [
+     "hit",
+     14
+    ],
+    [
+     "hit",
+     15
+    ],
+    [
+     "up",
+     2
+    ]
+   ]
+  },
+  {
+   "id": 15,
+   "name": "사슬 악마",
+   "rank": "일반",
+   "hp": 80,
+   "art": 12,
+   "moves": [
+    [
+     "block",
+     10
+    ],
+    [
+     "hit",
+     18
+    ],
+    [
+     "sweep",
+     10
+    ]
+   ]
+  },
+  {
+   "id": 16,
+   "name": "환영 악마",
+   "rank": "일반",
+   "hp": 60,
+   "art": 12,
+   "moves": [
+    [
+     "weak",
+     1
+    ],
+    [
+     "sweep",
+     11
+    ],
+    [
+     "hit",
+     17
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "name": "임프",
+   "rank": "일반",
+   "hp": 20,
+   "art": 13,
+   "moves": [
+    [
+     "hit",
+     7
+    ]
+   ]
+  },
+  {
+   "id": 18,
+   "name": "불꽃 소환사",
+   "rank": "일반",
+   "hp": 60,
+   "art": 13,
+   "moves": [
+    [
+     "summon",
+     17
+    ],
+    [
+     "hit",
+     13
+    ],
+    [
+     "sweep",
+     10
+    ]
+   ]
+  },
+  {
+   "id": 19,
+   "name": "대악마 기사",
+   "rank": "엘리트",
+   "hp": 125,
+   "art": 14,
+   "moves": [
+    [
+     "hit",
+     16
+    ],
+    [
+     "sweep",
+     9
+    ],
+    [
+     "block",
+     12
+    ],
+    [
+     "hit",
+     18
+    ],
+    [
+     "up",
+     3
+    ]
+   ]
+  },
+  {
+   "id": 20,
+   "name": "흑일룡 녹테르",
+   "rank": "보스",
+   "hp": 204,
+   "art": 15,
+   "moves": [
+    [
+     "sweep",
+     10
+    ],
+    [
+     "hit",
+     18
+    ],
+    [
+     "block",
+     15
+    ],
+    [
+     "sweep",
+     12
+    ],
+    [
+     "weak",
+     1
+    ],
+    [
+     "hit",
+     22
+    ],
+    [
+     "up",
+     3
+    ]
+   ]
+  }
+ ],
+ "combos": [
+  {
+   "pair": "12",
+   "name": "월식의 처형",
+   "desc": "단일 피해 30, 저주 대상의 체력이 20% 이하면 즉시 처치(보스 제외)",
+   "story": "같은 도시 뒷골목에서 알던 오랜 협력자. 세레나가 표적을 고르면 루나가 끝냄",
+   "fx": {
+    "d": 30,
+    "moon": 1
+   }
+  },
+  {
+   "pair": "01",
+   "name": "단죄의 성흔",
+   "desc": "단일 피해 14, 적 전체 피해 8, 방벽 8",
+   "story": "성기사와 파문당한 마법사. 서로를 못 믿다가 등을 맡기는 사이",
+   "fx": {
+    "d": 14,
+    "ao": 8,
+    "b": 8
+   }
+  },
+  {
+   "pair": "02",
+   "name": "방패 너머의 일섬",
+   "desc": "단일 피해 24, 방벽 10",
+   "story": "규율과 자유. 아리아는 루나를 혼내고, 루나는 아리아를 웃기려 함",
+   "fx": {
+    "d": 24,
+    "b": 10
+   }
+  },
+  {
+   "pair": "03",
+   "name": "대지의 성역",
+   "desc": "적 전체 피해 8, 방벽 14, 전원 회복 4",
+   "story": "아리아가 유일하게 기대는 사람이 엘리시아",
+   "fx": {
+    "ao": 8,
+    "b": 14,
+    "heal": 4
+   }
+  },
+  {
+   "pair": "04",
+   "name": "피와 맹세의 기사도",
+   "desc": "단일 피해 20, 방벽 10, 전원 회복 6",
+   "story": "지키는 방식이 다른 두 기사. 방패와 피, 라이벌",
+   "fx": {
+    "d": 20,
+    "b": 10,
+    "heal": 6
+   }
+  },
+  {
+   "pair": "05",
+   "name": "영겁의 수호",
+   "desc": "단일 피해 12, 방벽 18, 적 전체 기절(보스는 다음 행동 피해 절반)",
+   "story": "이리스는 지난 반복마다 아리아가 가장 먼저 쓰러지는 걸 봄. 이번엔 지키려 함",
+   "fx": {
+    "d": 12,
+    "b": 18,
+    "halt": 1
+   }
+  },
+  {
+   "pair": "13",
+   "name": "흑장미 폭풍",
+   "desc": "적 전체 피해 14, 전원 회복 4",
+   "story": "정령은 저주를 싫어함. 엘리시아는 그래도 세레나를 이해하려 함",
+   "fx": {
+    "ao": 14,
+    "heal": 4
+   }
+  },
+  {
+   "pair": "14",
+   "name": "핏빛 만찬",
+   "desc": "단일 피해 10, 적 전체 피해 10, 전원 회복 8",
+   "story": "금기의 힘을 쓰는 두 사람. 독설과 와인을 나누는 친구",
+   "fx": {
+    "d": 10,
+    "ao": 10,
+    "heal": 8
+   }
+  },
+  {
+   "pair": "15",
+   "name": "종언의 시계",
+   "desc": "단일 피해 18, 적 전체 피해 6, 적 전체 기절(보스는 다음 행동 피해 절반)",
+   "story": "세레나가 이리스의 반복을 처음 눈치챔",
+   "fx": {
+    "d": 18,
+    "ao": 6,
+    "halt": 1
+   }
+  },
+  {
+   "pair": "23",
+   "name": "질풍 월광무",
+   "desc": "단일 피해 8, 적 전체 피해 10, 방벽 6",
+   "story": "언니 동생 같은 사이. 같이 장난치는 둘",
+   "fx": {
+    "d": 8,
+    "ao": 10,
+    "b": 6
+   }
+  },
+  {
+   "pair": "24",
+   "name": "붉은 달의 무도",
+   "desc": "단일 피해 28, 전원 회복 6",
+   "story": "피 냄새를 싫어하던 루나와 같은 밤의 존재 카밀라. 천천히 가까워짐",
+   "fx": {
+    "d": 28,
+    "heal": 6
+   }
+  },
+  {
+   "pair": "25",
+   "name": "정지된 찰나",
+   "desc": "단일 피해 26, 방벽 6, 적 전체 기절(보스는 다음 행동 피해 절반)",
+   "story": "루나는 이리스가 감춘 슬픔을 알아봄",
+   "fx": {
+    "d": 26,
+    "b": 6,
+    "halt": 1
+   }
+  },
+  {
+   "pair": "34",
+   "name": "혈화 개화",
+   "desc": "단일 피해 6, 적 전체 피해 10, 전원 회복 10",
+   "story": "엘리시아는 카밀라의 저주를 풀 방법을 찾음",
+   "fx": {
+    "d": 6,
+    "ao": 10,
+    "heal": 10
+   }
+  },
+  {
+   "pair": "35",
+   "name": "사계의 윤회",
+   "desc": "적 전체 피해 10, 방벽 8, 전원 회복 6",
+   "story": "매 반복마다 이리스를 처음처럼 반기는 건 엘리시아뿐",
+   "fx": {
+    "ao": 10,
+    "b": 8,
+    "heal": 6
+   }
+  },
+  {
+   "pair": "45",
+   "name": "되감긴 상처",
+   "desc": "단일 피해 22, 전원 회복 10",
+   "story": "둘 다 끝나지 않는 형벌을 짐. 죽지 못하는 저주와 끝나지 않는 반복",
+   "fx": {
+    "d": 22,
+    "heal": 10
+   }
+  }
+ ]
+}
+;
+const roster=[
+ ['아리아','성기사',26,42,'#ffdb85','방벽 6','방벽 6 이상 또는 도발','내 뒤로. 아무도 쓰러지게 두지 않아.','새벽의 서약',{b:12,ret:4}],
+ ['세레나','흑마법사',29,28,'#dba4ff','저주 2','저주 걸린 적','저주는 공평해. 누구에게나 대가를 받거든.','금서의 마지막 장',{cloud:3,ao:9}],
+ ['루나','암살자',23,32,'#97cbff','단검 3×2','표식 또는 이번 턴 루나 카드 2장','눈 깜빡하면 끝나 있을 거야.','그믐의 칼날',{d:5,hits:4}],
+ ['엘리시아','정령술사',24,32,'#aeed94','바람 정령 소환','정령 소환 중','괜찮아, 정령들도 같이 있어.','세계수의 숨',{pet:5,heal:5}],
+ ['카밀라','혈기사',31,34,'#ff9199','체력 2 소모 · 피해 6 · 출혈 2','출혈 중인 적 또는 체력 절반 이하','내 피는 비싸. 아껴 쓰도록 해.','진홍의 왕관',{ao:9,drain:1}],
+ ['이리스','시간술사',27,28,'#80f5e7','카드 1장 · 방벽 2','이번 턴 카드 4장','이번엔… 다를 거야.','영원의 초침',{halt:1,draw:2,next:2}]
+].map(([name,role,age,max,color,skill,condition,quote,special,fx],id)=>({id,name,role,age,max,color,skill,condition,quote,special,fx}));
+const arts=[{b:6},{curse:2},{d:3,hits:2},{pet:3},{pay:2,d:6,bleed:2},{draw:1,b:2}];
+const relics=[
+ ['은빛 성유물','전투 시작 방벽 +3'],['검은 깃펜','첫 손패 +1장'],['새벽의 나침반','전투 시작 연계 +15'],['계약의 종','처음 소환한 정령 +2/+2'],
+ ['별의 편린','광역 피해 +1'],['회복의 성배','승리 후 전원 체력 +4'],['온기의 장작','야영 회복량 +10'],['여왕의 인장','상점 가격 20% 할인'],
+ ['바람의 피리','전투 시작 시 바람 정령'],['금빛 초침','첫 턴 마나 +1'],['가시 왕관','피격 시 반격 +1'],['흑요석 칼날','루나의 공격 피해 +1'],
+ ['수호의 깃발','정령 체력 +2'],['잊힌 금화','승리 시 금화 +10'],['불사조의 눈','원정 중 한 번 쓰러진 영웅 체력 10으로 부활'],['얼어붙은 잉크','전투 첫 카드 비용 −1'],
+ ['월광석','3마나 이상 카드 비용 −1'],['파수꾼의 등','턴 종료 시 방벽이 없으면 방벽 +2'],['연금술사의 돌','야영 시 카드 제거 가능'],['점성술사의 패','보상 카드 선택지 +1'],
+ ['네 번째 별','4턴 시작에 카드 2장 더 뽑기'],['황동 열쇠','엘리트 승리 시 유물 하나 더'],['정지된 태양','기절한 적에게 피해 +2'],['심연의 계약','매 턴 마나 +1, 선두 영웅 체력 −1 (최소 1)']
+];
+const acts=[
+ ['무너진 새벽 성채','흑일룡이 해를 삼킨 지 백 일. 빛을 잃은 기사들이 성문을 막아섰다.','발두르','아리아, 너는 아직도 지킬 것이 남았느냐?','스승님. 제 뒤에 선 사람들을 보세요.','아리아는 스승의 검을 성벽에 기대 놓았다. 검 끝에 작은 새싹이 맺혔다.'],
+ ['가시나무 마녀의 숲','금서를 묶은 사슬이 숲속에서 울렸다. 세레나가 걸음을 멈췄다.','모르가나','그 책 마지막 장엔 네가 잃을 사람의 이름이 적혀 있지.','그래서 마지막 장을 찢었어요.','불타는 책장 속에서 진홍의 봉인이 풀렸다. 카밀라가 천천히 눈을 떴다.'],
+ ['심연의 문과 일식의 탑','서른일곱 번의 원정 끝에 이리스가 남긴 시계. 초침이 아침을 향해 거꾸로 돈다.','녹테르','몇 번을 돌아와도 너희의 아침은 내 것이다.','우리가 여기까지 온 길은 매번 달랐어.','검은 태양에 금이 갔다. 멎어 있던 시간이 한 칸 앞으로 움직였다.']
+];
+const talks={
+ '01':['날 감시하는 거야? / 네 등 뒤를 지키는 거다.','금서에 내 이름도 있어? / 네가 안 볼 때 지웠지.','성당의 새 도서관에 두 사람의 이름이 나란히 걸렸다.'],
+ '02':['또 보초를 빼먹었군. / 대신 대장님 몫의 별똥별을 봤지.','웃으면 규율 위반인가? / 오늘은 예외로 해 두지.','두 사람은 매년 별똥별이 지는 밤에 함께 순찰을 돈다.'],
+ '03':['내 방패가 너무 무거워. / 잠깐 나무에 기대도 돼요.','내일도 여기 있어 줄래? / 뿌리가 닿는 곳이라면 어디든.','성채 안뜰에 기사가 낮잠 잘 그늘이 자랐다.'],
+ '04':['나를 막을 생각이야? / 네가 다치는 걸 막을 생각이다.','내 방패를 맡아 줘. / 비싼 부탁이네. 이번만 공짜야.','두 기사는 방패 한 쌍을 대장간 입구에 남겼다.'],
+ '05':['오늘은 내가 앞에 설게. / 또 그 꿈을 꿨나?','넌 매번 내 앞에서 쓰러졌어. / 이젠 옆에 서겠다.','아리아는 이리스보다 한 걸음 뒤에서 함께 해를 보았다.'],
+ '12':['아직도 그 골목을 기억해? / 네가 열쇠를 훔쳤던 밤?','이번 표적은 누구야? / 우리 목을 조이는 운명 그 자체.','달 없는 밤에도 뒷골목의 등불 두 개는 꺼지지 않았다.'],
+ '13':['정령들이 날 피하는군. / 선생님이 외로워 보인대요.','내 손에 앉았어. / 이름을 붙여 줄래요?','흑마법사의 창가에 가장 작은 빛이 둥지를 틀었다.'],
+ '14':['쓴맛뿐인 차네. / 우리한테 어울리잖아.','저주가 풀리면 뭘 할 거지? / 너와 좀 더 좋은 차를 마실래.','두 사람의 찻집에서는 금지된 이야기조차 값없이 오갔다.'],
+ '15':['내 말을 미리 알고 있군. / 들킨 게 이번이 처음이야.','다음번엔 나부터 찾아와. / 다음이 없으면 좋겠어.','학원에 돌아온 두 사람은 시간의 끝을 함께 연구했다.'],
+ '23':['머리 위에 뭐가 있어! / 정령이 언니랑 놀고 싶대요.','이 나뭇잎도 단검처럼 날아갈까? / 바람에게 부탁해 볼게요.','달의 신전에는 잎사귀를 타고 노는 정령들이 가득하다.'],
+ '24':['이 냄새는 싫어. / 붉은 결정도 꽃을 피워. 봐.','오늘은 달이 참 붉다. / 무섭지 않아? 곁에 있어 줄게.','붉은 달 아래 두 사람은 서로의 그림자를 밟으며 걸었다.'],
+ '25':['슬프면 웃는 버릇 있지? / 네게 배웠어.','이번엔 내가 먼저 울게. / 그럼 나도 울어도 될까?','멈춰 선 시계 옆에서 두 사람은 실컷 웃고 울었다.'],
+ '34':['손 좀 보여 주세요. / 그 저주가 옮으면 어쩌려고?','검은 뿌리가 옅어졌어요. / 네가 물을 주기 시작한 날부터야.','붉은 장미가 핀 날, 카밀라는 처음 장갑을 벗었다.'],
+ '35':['처음 뵙겠어요! / 그래, 이번에도 반가워.','몇 번을 만나도 절 알아보실래요? / 넌 매번 같은 꽃을 주거든.','말린 꽃 서른여덟 송이가 이리스의 책갈피에 남았다.'],
+ '45':['영원은 참 지루해. / 내게도 하루가 영원 같아.','같이 늙을 수 있을까? / 해가 뜨면 첫날로 치자.','그들은 해마다 서로의 생일에 초 하나씩을 더했다.']
+};
+const powerText=['방벽 12 · 반격 4','전체 저주 3 · 전체 피해 9','피해 5×4회','빛의 정령 · 전원 회복 5','전체 피해 9 · 절반 흡혈','전체 기절 · 2장 · 다음 마나 +2'];
+const cardList=Book.cards.concat(roster.map(h=>({owner:h.id,id:96+h.id,name:h.special,rank:'각성',cost:2,desc:powerText[h.id],fx:h.fx})));
+const keys=(ids)=>Book.combos.filter(c=>[...c.pair].every(k=>ids.includes(+k)));
+const level=(meta,pair)=>[0,4,12,25,45].filter(n=>(meta.bond[pair]||0)>=n).length;
+const fresh=()=>({open:3,bond:{},seen:[],awake:[0,0,0,0,0,0],wins:0,lesson:false,offer:false,round:0,read:[],last:[]});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function mix(a){
+  const r=a.slice();
+  for(let i=r.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[r[j],r[i]]=[r[i],r[j]]}
+  return r;
+}
+const has=(r,id)=>r.relics.includes(id);
+function expedition(ids,meta,full,asc=0){
+  const deck=ids.flatMap(id=>[0,1,2,3].map(n=>({id:id*16+n,plus:!n&&meta.awake[id]>0})));
+  return {ids:[...ids],deck,asc,full,hp:ids.map(id=>roster[id].max),relics:[],gold:60,act:0,node:0,phase:'intro',turns:0,revived:false,round:++meta.round};
+}
+const roads=[
+ [[0,2],[0,1],[2,3],[1,3]],
+ [[7,8],[9,8],[11,7],[9,11]],
+ [[14,16],[15,17],[18,14],[16,15]]
+];
+function routes(r){
+  const n=r.node,i=r.act;
+  if(n===8)return [[i*7+6]];
+  if(n===4)return [i===0?[5,5]:[i*7+5]];
+  if(n===2||n===7)return ['camp'];
+  if(n===5)return ['event','shop'];
+  const j=[0,1,3,6].indexOf(n);
+  const a=roads[i][j],b=roads[i][(j+1)%4];
+  return [a,b];
+}
+function bond(meta,key,n){meta.bond[key]=(meta.bond[key]||0)+n}
+function rewards(r,m){
+  const pool=cardList.filter(c=>r.ids.includes(c.owner)&&c.rank!=='시작'&&(c.rank!=='각성'||m.awake[c.owner]===2));
+  return mix(pool).slice(0,has(r,19)?4:3).map(c=>c.id);
+}
+function victory(r,m){
+  const boss=r.node===8;
+  r.hp=r.hp.map((v,i)=>{
+    const max=roster[r.ids[i]].max;
+    return Math.min(max,(v||Math.ceil(max/4))+(boss?Math.ceil(max/2):0)+(has(r,5)?4:0));
+  });
+  keys(r.ids).forEach(c=>bond(m,c.pair,1));
+  r.gold+=has(r,13)?40:30;
+  r.found=[];
+  if(boss||r.node===4){
+    r.found=mix(relics.map((_,i)=>i).filter(i=>!has(r,i))).slice(0,!boss&&has(r,21)?2:1);
+    r.relics.push(...r.found);
+  }
+  r.awakened=[];
+  if(boss){
+    m.open=Math.max(m.open,4+r.act);
+    if(r.act>=1)for(const id of r.ids){
+      const close=Book.combos.filter(c=>c.pair.includes(String(id))&&level(m,c.pair)>=3).length;
+      const stage=r.act===2&&close>=3?2:1;
+      if(m.awake[id]<stage){m.awake[id]=stage;r.awakened.push(id)}
+    }
+    if(r.act===2)m.wins++;
+  }
+  r.options=rewards(r,m);r.phase='reward';delete r.fight;
+}
+
+const live=u=>u.hp>0;
+const mob=id=>Book.enemies[id];
+const charge=(s,n)=>s.gauge=Math.min(100,Math.round((s.gauge+n)*10)/10);
+const need=f=>!!(f.d||f.stun||f.curse||f.mark||f.bleed);
+function encounter(r,m,ids){
+  const guided=!m.lesson&&!r.node&&!r.act&&[0,1,2].every(id=>r.ids.includes(id));
+  const s=r.fight={heroes:r.ids.map((id,i)=>({id,uid:'h'+id,max:roster[id].max,hp:r.hp[i],ta:0,ret:0})),
+    enemies:[],pets:[],pile:mix(r.deck),spent:[],hand:[],serial:0,turn:1,owner:null,last:null,prev:null,shield:has(r,0)?3:0,
+    mana:2+Number(has(r,9)),bonus:0,count:0,total:0,luna:0,gauge:r.node===8?50:20,log:[],guided,lesson:0,petCount:0};
+  r.phase='battle';
+  charge(s,keys(r.ids).filter(c=>level(m,c.pair)>=4).length*10+(has(r,2)?15:0));
+  ids.forEach(id=>spawn(r,id));
+  if(has(r,8))spirit(r,3);
+  if(guided){
+    const order=[0,17,1,3,19,33,2,16,32];
+    const fixed=order.map(id=>s.pile.splice(s.pile.findIndex(x=>x.id===id),1)[0]);
+    s.pile.push(...fixed.reverse());
+  }
+  draw(s,5+Number(has(r,1)));
+  plan(s);
+  return s;
+}
+function spawn(r,id){
+  const s=r.fight,e=mob(id);
+  if(s.enemies.filter(live).length>=5)return;
+  const hp=Math.round(e.hp*(1+r.asc*.065));
+  s.enemies.push({id,uid:'e'+ ++s.serial,hp,max:hp,armor:0,power:0,cycle:0,curse:0,bleed:0,stun:0,mark:0,boss:e.rank==='보스'});
+}
+function draw(s,n){
+  let tries=s.pile.length+s.spent.length;
+  while(n&&tries-->0&&s.hand.length<10){
+    if(!s.pile.length){s.pile=mix(s.spent);s.spent=[]}
+    const x=s.pile.pop();
+    if(s.heroes.some(h=>h.id===cardList[x.id].owner&&live(h))){s.hand.push({...x});n--}
+    else s.spent.push(x);
+  }
+}
+function plan(s){
+  for(const e of s.enemies){
+    const moves=mob(e.id).moves;
+    e.intent=moves[e.cycle%moves.length];
+    e.aim=s.guided&&s.turn<3?(e===s.enemies[0]?'h0':'h2'):pick(s.pets.length&&Math.random()<.3?s.pets:s.heroes.filter(live)).uid;
+  }
+}
+function aim(s,e){return s.heroes.find(h=>live(h)&&h.ta)||[...s.heroes,...s.pets].find(h=>h.uid===e.aim&&live(h))||s.heroes.find(live)}
+function attackValue(r,e){
+  return Math.round((e.intent[1]+e.power)*(1+r.asc*.04)*(e.curse?.75:1)*(e.stun?.5:1));
+}
+function spirit(r,n){
+  const s=r.fight;
+  if(s.pets.filter(live).length===4)return;
+  const [name,atk,base]=[null,['불',4,3],['물',1,6],['바람',3,2],['땅',3,7],['빛',6,8],['바람',2,2]][n];
+  const plus=has(r,3)&&!s.petCount?2:0;
+  s.petCount++;
+  s.pets.push({uid:'p'+ ++s.serial,pet:true,name,atk:atk+plus,hp:base+plus+(has(r,12)?2:0)});
+}
+function signal(s,id){
+  const h=s.heroes.find(a=>a.id===id);
+  if(!h||!live(h))return false;
+  const foes=s.enemies.filter(live);
+  return [s.shield>=6||h.ta>0,foes.some(e=>e.curse),s.luna>=2||foes.some(e=>e.mark),s.pets.some(live),
+    h.hp*2<=h.max||foes.some(e=>e.bleed),s.count>=4][id];
+}
+function links(s){
+  return s.gauge<100||!s.heroes.some(h=>h.id===s.last&&live(h))||s.guided?[]:
+    keys(s.heroes.map(h=>h.id)).filter(c=>c.pair.includes(String(s.last))&&signal(s,+c.pair.replace(String(s.last),'')));
+}
+function cost(r,x){
+  const c=cardList[x.id],s=r.fight;
+  return Math.max(0,c.cost-(x.discount||0)-Number(has(r,15)&&!s.total)-Number(has(r,16)&&c.cost>=3));
+}
+function log(s,a,t,label,style='hit'){
+  s.log.push({from:a.uid,to:t.uid,label,style,hp:t.hp,shield:s.shield});
+}
+function damage(r,a,e,n,boost=true){
+  if(!live(e))return 0;
+  const s=r.fight;
+  if(boost&&((e.curse&&e.hex!==a.id)||(e.mark&&e.tag!==a.id)))charge(s,8);
+  if(boost&&e.bleed&&e.cut!==a.id)charge(s,4);
+  let v=Math.round((n+(has(r,22)&&e.stun?2:0))*(e.curse?1.5:1)*(e.mark?2:1));
+  e.mark=0;
+  const block=Math.min(e.armor,v);
+  e.armor-=block;v=Math.min(v-block,e.hp);e.hp-=v;
+  log(s,a,e,v?'−'+v:'방어');return v;
+}
+function petTurn(r){
+  const s=r.fight,els=new Set(s.pets.filter(live).map(p=>p.name)).size;
+  for(const p of s.pets.filter(live)){
+    const t=s.enemies.find(live);
+    if(t)damage(r,p,t,p.atk+Math.min(2,els-1),false);
+  }
+  if(els>=4)for(const e of s.enemies.filter(live))damage(r,s.pets.find(live),e,1,false);
+}
+function stun(e){e.stun=1}
+function apply(r,a,f,target,mult=1,bonus=0,link=false){
+  const s=r.fight,foes=s.enemies.filter(live),friends=s.heroes.filter(live);
+  const scaled=n=>Math.round(n*mult);
+  if(f.pay){a.hp-=f.pay;log(s,a,a,'−'+f.pay,'cost')}
+  if(f.b){
+    const v=scaled(f.b+bonus);s.shield+=v;log(s,a,a,'방벽 +'+v,'ward');
+  }
+  if(f.ta)a.ta=Math.max(a.ta,f.ta);
+  if(f.ret)a.ret+=f.ret;
+  const elements=new Set(s.pets.map(p=>p.name)).size;
+  let dealt=0;
+  if(f.d&&target){
+    let v=f.d+bonus+(f.bash?Math.floor(s.shield/2):0)+(f.tear||0)*target.bleed+(f.elem||0)*elements;
+    if(f.exec&&target.hp<=target.max*.3)v*=3;
+    if(f.fury&&a.hp*2<=a.max)v*=1.5;
+    if(f.moon&&target.curse&&!target.boss&&target.hp*5<=target.max)v=target.hp+target.armor;
+    for(let i=0;i<(f.hits||1)&&live(target);i++){
+      const crit=f.crit&&(target.curse||target.mark)?1.5:1;
+      dealt+=damage(r,a,target,scaled(v*crit)+Number(a.id===2&&has(r,11)),!link);
+    }
+  }
+  for(const e of foes.filter(live)){
+    if(f.ao)dealt+=damage(r,a,e,scaled(f.ao+bonus+(f.elem||0)*elements)+Number(has(r,4)),!link);
+    if(f.release)damage(r,a,e,s.pets.reduce((v,p)=>v+p.atk,0)*f.release+bonus);
+    if(f.nova&&e.curse){
+      const n=e.curse*f.nova;e.curse=0;damage(r,a,e,n+bonus);
+    }
+    if(!live(e))continue;
+    const chosen=e===target;
+    const curse=f.cloud||(chosen&&f.curse);
+    if(curse){e.curse+=curse;e.hex=a.id;log(s,a,e,'저주 '+e.curse,'hex')}
+    if(f.massmark||(chosen&&f.mark)){e.mark=1;e.tag=a.id;log(s,a,e,'표식','hex')}
+    if(chosen&&f.bleed){e.bleed+=f.bleed;e.cut=a.id;log(s,a,e,'출혈 '+e.bleed,'hex')}
+    if(f.halt||(chosen&&f.stun)){stun(e);log(s,a,e,e.boss?'반감':'기절','hex')}
+  }
+  if(f.release)s.pets=[];
+  function heal(h,n){
+    const v=Math.min(n,h.max-h.hp);
+    if(v>0){h.hp+=v;log(s,a,h,'+'+v,'ward')}
+  }
+  if(f.heal)friends.forEach(h=>heal(h,scaled(f.heal)+bonus));
+  if(f.mend)heal(friends.slice().sort((x,y)=>(y.max-y.hp)-(x.max-x.hp))[0],f.mend+bonus);
+  if(f.drain)heal(a,Math.floor(dealt/2));
+  if(f.pet){
+    spirit(r,f.pet);s.pets.at(-1).atk+=bonus;log(s,a,a,'정령 소환','ward');
+  }
+  if(f.emp)for(const p of s.pets){p.atk+=f.emp+bonus;p.hp+=f.grow||0}
+  for(let i=0;i<(f.call||0);i++)petTurn(r);
+  if(f.back){
+    const i=s.spent.findLastIndex(c=>c.id===s.prev.id);
+    const [card]=s.spent.splice(i,1);s.hand.push({...card,discount:1});
+    s.prev=null;
+  }
+  if(f.draw)draw(s,f.draw);
+  if(f.cheap)s.hand.forEach(c=>c.discount=(c.discount||0)+1);
+  s.mana+=f.mana||0;s.bonus+=f.next||0;
+  if(f.repeat){
+    const c=cardList[s.prev.id];
+    apply(r,s.heroes.find(h=>h.id===c.owner),c.fx,target,1,s.prev.plus?2:0);
+  }
+}
+function check(s){
+  s.enemies=s.enemies.filter(live);s.pets=s.pets.filter(live);
+  if(!s.heroes.some(live))s.done='lost';
+  else if(!s.enemies.length)s.done='won';
+}
+function problem(r,index,skill=false){
+  const s=r.fight,x=s.hand[index],c=skill?{owner:index,fx:arts[index]}:cardList[x?.id];
+  if(!c||s.done)return '사용할 수 없습니다.';
+  const a=s.heroes.find(h=>h.id===c.owner&&live(h));
+  if(!a)return '쓰러진 영웅입니다.';
+  if(s.guided&&s.turn===3&&(skill||x.id!==[16,32][s.lesson]))return '빛나는 카드로 월식의 처형을 완성하세요.';
+  if(skill&&s.power)return '이번 턴에는 이미 고유 기술을 썼습니다.';
+  if(s.mana<(skill?2:cost(r,x)))return '마나가 부족합니다.';
+  if(c.fx.back&&(!s.prev||!s.spent.some(v=>v.id===s.prev.id)))return '되돌릴 카드가 없습니다.';
+  if(c.fx.repeat&&(!s.prev||!s.heroes.some(h=>h.id===cardList[s.prev.id].owner&&live(h))))return '이번 턴에 다른 카드를 먼저 쓰세요.';
+  const effect=c.fx.repeat?cardList[s.prev.id].fx:c.fx;
+  const caster=c.fx.repeat?s.heroes.find(h=>h.id===cardList[s.prev.id].owner):a;
+  if(effect.pay>=caster.hp)return '체력이 부족합니다.';
+  if(effect.pet&&s.pets.length>=4)return '정령이 가득 찼습니다.';
+  if((effect.call||effect.emp||effect.release)&&!s.pets.length)return '먼저 정령을 소환하세요.';
+  if(effect.nova&&!s.enemies.some(e=>e.curse))return '먼저 저주를 거세요.';
+  return '';
+}
+function unleash(r,m,pair,target,lesson=false){
+  const s=r.fight,c=(lesson?Book.combos:links(s)).find(v=>v.pair===pair);
+  if(!c||s.done||!live(target))return false;
+  if(!lesson)s.log=[];
+  s.log.push({style:'film',pair,skip:m.seen.includes(pair)});
+  const h=s.heroes.find(v=>v.id===s.last);
+  apply(r,h,c.fx,target,level(m,pair)>=3?1.2:1,0,true);
+  if(!m.seen.includes(pair))m.seen.push(pair);
+  bond(m,pair,3);
+  s.last=null;s.gauge=0;check(s);return true;
+}
+function use(r,m,index,target,skill=false){
+  const s=r.fight;
+  if(problem(r,index,skill)||!s.enemies.includes(target))return false;
+  const x=s.hand[index],c=skill?{owner:index,fx:arts[index]}:cardList[x.id];
+  if(s.guided&&s.turn===3&&s.lesson===1)target=s.enemies.find(e=>e.uid===s.tutorialTarget)||target;
+  if(s.guided&&s.turn===3&&!s.lesson)s.tutorialTarget=target.uid;
+  const a=s.heroes.find(h=>h.id===c.owner);
+  s.log=[];s.mana-=skill?2:cost(r,x);
+  if(skill)s.power=true;
+  else{
+    s.hand.splice(index,1);
+    if(s.owner!==null&&s.owner!==a.id)charge(s,18);
+    s.owner=s.last=a.id;s.count++;s.total++;if(a.id===2)s.luna++;
+  }
+  const bonus=skill?(m.awake[index]?2:0):x.plus?2:0;
+  const fx={...c.fx};
+  if(bonus&&!fx.d&&!fx.b&&!fx.pet&&!fx.ao&&!fx.heal&&!fx.mend&&!fx.nova&&!fx.release&&!fx.emp){
+    if(fx.curse)fx.curse+=bonus;
+    else if(fx.ret)fx.ret+=bonus;
+    else if(fx.cloud)fx.cloud+=bonus;
+    else fx.b=1;
+  }
+  apply(r,a,fx,target,1,bonus);
+  if(!skill){
+    const clean={id:x.id,plus:x.plus};
+    if(!c.fx.back&&!c.fx.repeat)s.prev=clean;
+    s.spent.push(clean);
+  }
+  if(!s.log.length)log(s,a,a,c.name||'기술','ward');
+  if(s.guided&&s.turn===3&&++s.lesson===2){
+    s.guided=false;m.lesson=true;
+    const victim=live(target)?target:s.enemies.find(live);
+    if(victim)unleash(r,m,'12',victim,true);
+  }
+  check(s);return true;
+}
+function receive(r,e,h,n){
+  const s=r.fight;
+  if(!h||!live(h)||!live(e))return;
+  const b=h.pet?0:Math.min(n,s.shield);s.shield-=b;
+  const hp=Math.min(n-b,h.hp);h.hp-=hp;
+  if(!h.pet)charge(s,hp*.6);
+  log(s,e,h,hp?'−'+hp:'방어');
+  if(!h.pet){
+    if(!live(h)&&has(r,14)&&!r.revived){h.hp=10;r.revived=true;log(s,h,h,'부활','ward')}
+    const v=h.ret+Number(has(r,10));
+    if(v)damage(r,h,e,v,false);
+  }
+}
+function endTurn(r){
+  const s=r.fight;
+  if(s.done||(s.guided&&s.turn===3))return false;
+  s.log=[];
+  if(!s.shield&&has(r,17))s.shield=2;
+  petTurn(r);
+  for(const e of s.enemies.filter(live)){
+    if(e.bleed){
+      const v=Math.min(e.hp,e.bleed--);e.hp-=v;log(s,e,e,'−'+v,'cost');
+    }
+  }
+  for(const e of s.enemies.filter(live)){
+    if(!s.heroes.some(live))break;
+    const [act,n]=e.intent;
+    if(!e.stun||e.boss){
+      if(act==='hit')receive(r,e,aim(s,e),attackValue(r,e));
+      if(act==='sweep')for(const h of s.heroes.filter(live))receive(r,e,h,attackValue(r,e));
+      if(act==='weak'){s.bonus-=n;log(s,e,e,'마나 −1','hex')}
+      if(act==='block'){e.armor+=n;log(s,e,e,'방어 +'+n,'ward')}
+      if(act==='up'){e.power+=n;log(s,e,e,'공격 +'+n,'ward')}
+      if(act==='summon'){spawn(r,n);log(s,e,e,'소환','hex')}
+    }else log(s,e,e,'기절','hex');
+    e.stun=0;e.curse=Math.max(0,e.curse-1);e.cycle++;
+  }
+  check(s);if(s.done)return true;
+  s.turn++;s.shield=0;s.power=false;s.last=s.prev=null;s.count=s.luna=0;
+  s.heroes.forEach(h=>{h.ta=Math.max(0,h.ta-1);h.ret=0});
+  s.mana=Math.max(0,Math.min(6,s.turn+1)+s.bonus);s.bonus=0;
+  if(has(r,23)){const h=s.heroes.find(live);h.hp=Math.max(1,h.hp-1);s.mana++}
+  s.hand=s.hand.filter(x=>{
+    delete x.discount;
+    if(s.heroes.some(h=>h.id===cardList[x.id].owner&&live(h)))return true;
+    s.spent.push(x);return false;
+  });
+  draw(s,s.turn===4&&has(r,20)?4:2);
+  if(s.guided&&s.turn===3){
+    // Tutorial cards have a reserved draw even if a player saved their entire hand.
+    for(const id of [32,16]){
+      for(const heap of [s.hand,s.pile,s.spent]){
+        const j=heap.findIndex(x=>x.id===id);
+        if(j!==-1){s.hand.unshift(...heap.splice(j,1));break}
+      }
+    }
+    s.gauge=100;
+  }
+  plan(s);return true;
+}
+
+
+// One self-contained sound bed. No audio context until a gesture.
+const score=(()=>{
+  let context,master,muted=false;
+  function note(t,hz,duration,volume,wave='sine'){
+    const gain=context.createGain(),osc=context.createOscillator();
+    osc.type=wave;osc.frequency.value=hz;
+    gain.gain.setValueAtTime(.00001,t);
+    gain.gain.exponentialRampToValueAtTime(volume,t+.025);
+    gain.gain.exponentialRampToValueAtTime(.00001,t+duration);
+    osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+duration+.02);
+  }
+  function start(){
+    if(!window.AudioContext||muted)return;
+    if(!context){
+      context=new AudioContext();
+      master=context.createGain();master.gain.value=.62;master.connect(context.destination);
+      let beat=0,t=context.currentTime;
+      const notes=[[50,57,65,69,72,69,65,57],[46,53,62,65,69,65,62,53],[41,48,60,64,67,64,60,48],[48,55,62,67,64,62,55,52]];
+      const sequence=()=>{
+        if(context.state==='suspended')return;
+        t=Math.max(t,context.currentTime);
+        while(t<context.currentTime+.5){
+          const n=notes[Math.floor(beat/8)%4][beat%8];
+          const freq=440*2**((n-69)/12);
+          note(t,freq,1.6,.072);
+          if(beat%8===0)note(t,freq/2,3.25,.095,'triangle');
+          if(beat%8===3||beat%8===6)note(t,freq*2,1.7,.019);
+          t+=.39;beat++;
+        }
+      };
+      setInterval(sequence,150);sequence();
+    }
+    if(context.state==='suspended')context.resume().catch(()=>{});
+  }
+  function strikeSound(kind){
+    const t=context.currentTime;
+    const air=kind==='swing', magic=kind==='reflect'||kind==='spell';
+    const length=air?.115:magic?.27:.155;
+    const buf=context.createBuffer(1,Math.ceil(context.sampleRate*length),context.sampleRate);
+    const pcm=buf.getChannelData(0);
+    let seed=829;
+    for(let i=0;i<pcm.length;i++){
+      seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+      pcm[i]=seed/2147483648-1;
+    }
+    const noise=context.createBufferSource(), filter=context.createBiquadFilter(), env=context.createGain();
+    noise.buffer=buf;filter.type='bandpass';
+    filter.frequency.setValueAtTime(air?600:magic?5000:2750,t);
+    filter.frequency.exponentialRampToValueAtTime(air?3600:500,t+length);
+    noise.connect(filter);filter.connect(env);env.connect(master);
+    env.gain.setValueAtTime(.001,t);
+    env.gain.exponentialRampToValueAtTime(air?.27:.54,t+(air?.078:.004));
+    env.gain.exponentialRampToValueAtTime(.001,t+length);
+    noise.start(t);
+    if(air)return;
+    const body=context.createOscillator(),gain=context.createGain();
+    body.frequency.setValueAtTime(magic?440:240,t);
+    body.frequency.exponentialRampToValueAtTime(55,t+.114);
+    gain.gain.setValueAtTime(.39,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.25);
+    body.connect(gain);gain.connect(master);body.start(t);body.stop(t+.26);
+    if(kind==='reflect'||kind==='block'){
+      (kind==='reflect'?[659,988,1318]:[740,1109]).forEach((hz,i)=>note(t+i*.04,hz,.49,.095));
+    }
+  }
+  function cue(kind){
+    if(!context||muted)return;
+    if(['swing','impact','reflect','block','spell'].includes(kind))return strikeSound(kind);
+    const pitches={flare:[82,164,330,660,988],rally:[294,440,587,880],turn:[294,440],summon:[220,330,440],hit:[146,73],win:[294,370,440,587],lose:[220,174,147],power:[196,392]};
+    pitches[kind]?.forEach((n,i)=>note(context.currentTime+.08*i,n,kind==='hit'?.19:.52,.10,'triangle'));
+  }
+  function toggle(){
+    muted=!muted;
+    if(muted)context?.suspend().catch(()=>{});
+    else start();
+    if($('#sound'))$('#sound').textContent=muted?'소리 켜기':'소리 끄기';
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)context?.suspend().catch(()=>{});
+    else if(context)start();
+  });
+  return {start,cue,toggle};
+})();
+
+const $=s=>document.querySelector(s),root=$('#stage'),panel=$('#panel');
+const saveKey='pocket.twilight.playtest.1';
+let state={meta:fresh(),run:null},busy=false,menu=true,chosen=null,targetId='',toastTimer;
+try{const prev=JSON.parse(localStorage.getItem(saveKey));if(prev?.meta?.awake)state=prev}catch{}
+const m=state.meta;
+let r=state.run,party=[0,1,2],full=true,asc=0;
+function save(){
+  state.run=r;try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{notice('저장할 공간이 없습니다. 이 창에서 계속해 주세요.')}
+}
+function notice(v){
+  const el=$('#message');el.textContent=v;el.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,1750);
+}
+function portrait(i,enemy=false){
+  const cols=enemy?4:3,rows=enemy?4:2;
+  return `<i aria-hidden="true" class="portrait ${enemy?'enemy-art':'hero-art'}" style="background-position:${(i%cols)*100/(cols-1)}% ${Math.floor(i/cols)*100/(rows-1)}%"></i>`;
+}
+const hero=i=>portrait(i),face=i=>portrait(mob(i).art,true);
+const people=p=>[...p].map(i=>roster[i].name).join(' × ');
+const rank=i=>['',' ✦',' ✦✦'][m.awake[i]];
+const important=(key,text)=>`<button class="primary" data-a="${key}">${text}</button>`;
+const btn=(key,text,cls='')=>`<button class="${cls}" data-a="${key}">${text}</button>`;
+const mini=(id)=>`<span class="mini">${hero(id)}</span>`;
+function heading(text,back='home'){
+  return `<header>${btn(back,'‹ 홈')}<strong>${text}</strong>${btn('audio',state.mute?'소리 켜기':'소리 끄기','sound')}</header>`;
+}
+function show(cls,html){
+  $('#message').hidden=true;
+  root.className=cls;root.innerHTML=html;root.scrollTop=0;
+  document.querySelector('main').dataset.act=r?.act||0;
+  const sound=$('.sound');if(sound)sound.id='sound';
+}
+function modal(title,body,actions=btn('close','닫기')){
+  panel.innerHTML=`<h2>${title}</h2>${body}<div class="foot">${actions}</div>`;
+  if(!panel.open)panel.showModal();panel.scrollTop=0;
+}
+function home(){
+  menu=true;chosen=null;
+  show('title',`<div class="logotype"><small>P O C K E T　 ·　 A S T E L</small><h1>황혼원정</h1><div>✧　서른여덟 번째 아침　✧</div></div>
+  <div class="roll">${[3,0,1,2,4,5].map(i=>`<div>${hero(i)}</div>`).join('')}</div>
+  <div class="titlefoot">
+  <p>태양을 삼킨 용, 끝나지 않는 하루.<br>이번에는 누구와 함께 싸우겠어?</p>
+  ${r?important('resume',`${r.act+1}막 이어하기　›`):important('new','원정 시작　›')}
+  <div class="foot">${r?btn('new','새 원정'):''}${btn('gallery','인연 도감')}${btn('audio',state.mute?'소리 켜기':'소리 끄기','sound')}</div>
+  </div>`);
+}
+function team(){
+  menu=true;
+  show('page',heading('원정대 편성')+`<div class="pad">
+  <div class="modes">${btn('full','3막 검수',full?'on':'')}${btn('free','무료판 체험',!full?'on':'')}</div>
+  <p class="center">${full?'결제 없이 3막까지 · 보스를 꺾어 동료 영입':'1막과 세 영웅 · 실제 광고와 결제 없음'}</p>
+  <div class="team">${roster.map(h=>`<button data-a="member:${h.id}" class="member ${party.includes(h.id)?'picked':''} ${h.id>=(full?m.open:3)?'sealed':''}">${hero(h.id)}<em>${party.includes(h.id)?party.indexOf(h.id)+1:h.id>=(full?m.open:3)?'잠김':'＋'}</em><span><b>${h.name}${rank(h.id)}</b><small>${h.role} · ${h.age}세</small></span></button>`).join('')}</div>
+  <div class="foot">${btn('profiles','영웅 정보')}${btn('links','합동기 '+keys(party).length+'종')}${m.wins&&full?btn('asc','승천 '+asc):''}</div>
+  ${party.length===3?important('go','성채로 출발　›'):'<p class="center">출전할 영웅 세 명을 골라 주세요.</p>'}</div>`);
+}
+function gallery(){
+  const available=Book.combos.filter(c=>m.seen.includes(c.pair));
+  show('page',heading('인연 도감')+`<div class="pad"><h2>합동 필살기　${available.length} / 15</h2>
+    <p>함께 전투를 마치면 유대 +1, 합동기 +3, 야영 대화 +5. 유대 3단계부터 합동기 위력이 20% 상승합니다.</p>${btn('profiles','영웅과 각성 보기','wide')}${linkList(Book.combos)}</div>`);
+}
+function linkList(list){
+  return list.map(c=>`<button class="item" data-a="pair:${c.pair}">${mini(c.pair[0])}${mini(c.pair[1])}<span><b>${m.seen.includes(c.pair)?'✦ ':''}${c.name}</b><small>${people(c.pair)} · 유대 ${level(m,c.pair)}단계</small></span>›</button>`).join('')||'<p>두 명 이상 선택하세요.</p>';
+}
+function profiles(){
+  modal('여섯 영웅',roster.map(h=>`<button class="item" data-a="bio:${h.id}">${mini(h.id)}<span>${h.name}　${h.role} · ${h.age}세<small>체력 ${h.max}　각성 ${m.awake[h.id]}/2</small></span>›</button>`).join(''));
+}
+function bio(i){
+  const h=roster[i];
+  modal(h.name+rank(i),`<div class="bust a${m.awake[i]}">${hero(i)}</div><p>${h.role} · ${h.age}세 · 체력 ${h.max}</p><p>“${h.quote}”</p><p>고유 기술　${h.skill}<br>연계 조건　${h.condition}</p>
+    <p>각성 Ⅰ　함께 모르가나 격파<br>각성 Ⅱ　유대 3단계 이상 세 쌍과 녹테르 격파<br>전용 카드　${h.special}</p>`,btn('profiles','목록')+btn('close','닫기'));
+}
+function strip(){
+  return `<div class="strip">${r.ids.map((i,j)=>`<div>${mini(i)}<span>${roster[i].name}<small>${r.hp[j]} / ${roster[i].max}</small></span></div>`).join('')}</div>`;
+}
+function storyPage(){
+  const a=acts[r.act],p=r.phase,boss=r.act*7+6;
+  const ending=p==='ending',truth=ending&&m.seen.length===15&&m.awake.every(n=>n===2);
+  const lines={
+    intro:[a[0],a[1],'다음 길 선택'],
+    pre:[a[2],`“${a[3]}”\n\n“${a[4]}”`,'보스전 시작'],
+    post:[a[2]+' 격파',a[5]+(r.awakened?.length?'\n\n각성 ✧ '+r.awakened.map(i=>roster[i].name+rank(i)).join(', '):''),'다음 여정'],
+    ending:truth?['서른여덟 번째 아침','이리스의 시계가 멈췄다. 처음으로 여섯 사람의 그림자가 해를 등지고 길게 뻗었다.\n\n“이제 내일 만나.”','원정 마치기']:['다시, 아침','돌아온 태양이 눈 깜짝할 사이에 사라진다.\n“아직 부족해.”\n\n이리스 합류 · 합동기 15종과 여섯 명의 각성 Ⅱ를 모아 녹테르를 다시 쓰러뜨리세요.','원정 마치기'],
+    lost:['새벽에 닿지 못한 날','“다음번엔 내가 먼저 네 손을 잡을게.”\n이리스가 시계를 되돌렸다. 발견한 인연은 남는다.','원정 마치기']
+  };
+  const [title,text,action]=lines[p];
+  show('story',`<div class="storypic">${p==='pre'||p==='post'?face(boss):ending||p==='lost'?hero(5):''}</div><div class="storybox"><small>ASTEL　✧　제 ${r.act+1} 막</small><h2>${title}</h2><p>${text}</p>${important('next',action)}${btn('home','홈으로','bare')}</div>`);
+}
+function map(){
+  const options=routes(r),road=['전투','전투','야영','전투','정예','선택','전투','야영','보스'];
+  show('page map',heading(`${r.act+1}막　${acts[r.act][0]}`)+`<div class="pad">${strip()}
+    <div class="track">${road.map((v,i)=>`<span class="${i===r.node?'here':i<r.node?'past':''}">${i<r.node?'◆':i+1}<small>${v}</small></span>`).join('')}</div>
+    <div class="horizon"><span>${r.gold} 금화</span><span>승천 ${r.asc}　·　${r.turns}턴</span></div>
+    <h2>${['갈림길','갈림길','모닥불','갈림길','정예전','여행자들의 쉼터','갈림길','마지막 야영','막을 지키는 자'][r.node]}</h2>
+    ${options.map((v,i)=>btn('route:'+i,Array.isArray(v)?v.map(n=>`<span class="mini">${face(n)}</span>`).join('')+`<span>${v.map(n=>mob(n).name).join(' · ')}<small>${v.map(n=>'체력 '+Math.round(mob(n).hp*(1+r.asc*.065))).join('　')}</small></span>›`:({camp:'불가에 앉아 쉬기　›',event:'별빛 우물　·　회복 또는 금화',shop:'떠돌이 상인　·　물약과 카드'})[v],'item')).join('')}
+    <div class="foot">${btn('deck','덱 '+r.deck.length+'장')}${btn('relic','유물 '+r.relics.length+'개')}${btn('links','인연')}</div>
+    ${!r.full?btn('unlock','정식판 안내','wide'):''}</div>`);
+}
+function cardItem(x,action,extra=''){
+  const c=cardList[x.id];
+  return btn(action,mini(c.owner)+`<span><b>${c.name}${x.plus?' ✦':''}</b>　${c.rank} · ${c.cost} 마나<small>${c.desc}${extra}</small></span>`,'item');
+}
+function rest(){
+  const pairs=keys(r.ids);
+  const talk=r.phase==='talk';
+  show('page camp',heading('불가에서')+`<div class="pad">${strip()}<div class="horizon"></div><h2>${talk?'이야기를 나눌 두 사람':'오늘 밤의 선택'}</h2>`+
+    (talk?pairs.map(c=>btn('talk:'+c.pair,mini(c.pair[0])+mini(c.pair[1])+`<span>${people(c.pair)}<small>유대 ${level(m,c.pair)}단계　＋5</small></span>`,'item')).join(''):
+    btn('heal','전원 체력 35% 회복'+(has(r,6)?' +10':''),'wide')+btn('upgrade','카드 한 장 강화','wide')+(has(r,18)?btn('remove','카드 한 장 제거','wide'):''))+'</div>');
+}
+function reward(){
+  show('page',heading('전투 승리')+`<div class="pad">${strip()}<h2>덱에 더할 카드 한 장</h2>
+    <p>금화 +${has(r,13)?40:30}　·　세 쌍의 유대 +1</p>${r.found.map(i=>`<p class="gold">✧ ${relics[i].join('　')}</p>`).join('')}
+    ${r.options.map(id=>cardItem({id},'take:'+id)).join('')}</div>`);
+}
+function render(){
+  menu=false;save();
+  if(r.phase==='battle')return combat();
+  if(r.phase==='reward')return reward();
+  if(r.phase==='map')return map();
+  if(r.phase==='camp'||r.phase==='talk')return rest();
+  if(r.phase==='event'||r.phase==='shop'){
+    const shop=r.phase==='shop',price=has(r,7)?32:40;
+    return show('page',heading(shop?'떠돌이 상인':'별빛 우물')+`<div class="pad">${strip()}<div class="horizon">${r.gold} 금화</div>`+
+      (shop?`<h2>황혼의 거래</h2><p>카드 한 장 ${price} 금화</p>`+r.options.map(id=>cardItem({id},'buy:'+id)).join('')+btn('potion',`전원 체력 +12　${price/2} 금화`,'wide')+btn('pass','그냥 떠나기','wide'):
+      `<h2>별이 잠긴 물</h2><p>수면 위에 금빛 동전이 떠 있다. 물을 마시면 환영이 사라질 것 같다.</p>`+btn('potion','물을 나눈다 · 전원 체력 +12','wide')+btn('coin','동전을 건진다 · 금화 +60','wide'))+'</div>');
+  }
+  storyPage();
+}
+function advance(){r.node++;r.phase='map';render()}
+function offer(){
+  modal('엘리시아의 초대',mini(3)+'<p>“다음 숲은 제가 안내할게요.”</p><p>정식판은 4,400원 한 번으로 2·3막과 영웅 여섯 명의 합류 여정, 각성, 진엔딩, 승천을 열고 광고를 제거합니다.</p><p>현재는 웹 검수본입니다. 실제 결제 없이 2막으로 이어갈 수 있습니다.</p>',btn('close','닫기')+btn('continueFull','3막 검수로 전환'));
+}
+function command(action){
+  if(!action||busy)return;
+  const [k,arg]=action.split(':'),i=Number(arg);
+  if(panel.open)panel.close();
+  if(k==='close')return;
+  if(k==='home')return home();
+  if(k==='audio'){state.mute=!state.mute;score.toggle();save();return}
+  if(k==='gallery')return gallery();
+  if(k==='profiles')return profiles();
+  if(k==='bio')return bio(i);
+  if(k==='pair'){
+    const c=Book.combos.find(v=>v.pair===arg),lv=level(m,arg);
+    return modal(c.name,`<div class="duo">${hero(arg[0])}${hero(arg[1])}</div><p>${people(arg)} · 유대 ${lv}단계<br>${c.story}</p><p>${c.desc}</p><p>${[...arg].map(j=>roster[j].name+'　'+roster[j].condition).join('<br>')}</p>`+talks[arg].map((x,n)=>lv>=[2,3,5][n]?`<p>${x}</p>`:'').join(''),btn('close','닫기')+(m.seen.includes(arg)?btn('replay:'+arg,'연출 다시 보기'):''));
+  }
+  if(k==='replay')return film(arg,true);
+  if(k==='links')return modal('인연과 합동기','<p>한 영웅의 연계 조건을 켜고 다른 영웅의 카드를 내세요. 게이지 100에서 합동기를 선택합니다.</p>'+linkList(keys(menu?party:r.ids)));
+  if(k==='new'){party=[0,1,2];asc=0;full=true;return team()}
+  if(k==='free'||k==='full'){full=k==='full';party=[0,1,2];asc=0;return team()}
+  if(k==='asc'){asc=(asc+1)%(Math.min(m.wins,10)+1);return team()}
+  if(k==='member'){
+    if(i>=(full?m.open:3))return notice(full?`${i-2}막 보스를 쓰러뜨리면 합류합니다.`:'무료판은 첫 세 영웅으로 플레이합니다.');
+    if(party.includes(i))party=party.filter(j=>i!==j);
+    else if(party.length<3)party.push(i);
+    else return notice('교체할 영웅을 먼저 눌러 주세요.');
+    return team();
+  }
+  if(k==='go'&&r)return modal('새 원정으로 교체할까요?','<p>진행 중인 원정은 사라집니다. 도감과 각성은 유지됩니다.</p>',btn('close','취소')+btn('start','새로 시작'));
+  if(k==='go'||k==='start'){r=expedition(party,m,full,asc);targetId='';chosen=null;return render()}
+  if(k==='resume'){chosen=null;return render()}
+  if(k==='unlock')return offer();
+  if(k==='continueFull'){r.full=true;if(r.phase==='post'){r.act++;r.node=0;r.phase='intro'}return render()}
+  if(k==='next'){
+    if(r.phase==='pre')encounter(r,m,routes(r)[0]);
+    else if(r.phase==='post'){
+      if(!r.full){
+        if(!m.offer){m.offer=true;save();return offer()}
+        r=null;save();return home();
+      }
+      if(r.act===2)r.phase='ending';
+      else{r.act++;r.node=0;r.phase='intro'}
+    }else if(r.phase==='intro')r.phase='map';
+    else {r=null;save();return home()}
+    return render();
+  }
+  if(k==='route'){
+    const opt=routes(r)[i];chosen=null;targetId='';
+    if(r.node===8)r.phase='pre';
+    else if(Array.isArray(opt))encounter(r,m,opt);
+    else {r.phase=opt;if(opt==='shop')r.options=rewards(r,m)}
+    return render();
+  }
+  if(k==='deck')return modal('원정 덱',r.deck.map(x=>cardItem(x,'close')).join(''));
+  if(k==='relic')return modal('유물',r.relics.map(id=>`<p>${relics[id].join('<br>')}</p>`).join('')||'<p>정예와 보스에게서 획득합니다.</p>');
+  if(k==='take'){r.deck.push({id:i});if(r.node===8){r.phase='post';return render()}return advance()}
+  if(['potion','coin','pass','buy'].includes(k)){
+    const cost=r.phase==='event'||k==='pass'?0:(has(r,7)?32:40)*(k==='potion'?.5:1);
+    if(cost>r.gold)return notice('금화가 부족합니다.');
+    r.gold-=cost;
+    if(k==='potion')r.hp=r.hp.map((v,j)=>Math.min(roster[r.ids[j]].max,v+12));
+    if(k==='coin')r.gold+=60;
+    if(k==='buy')r.deck.push({id:i});
+    return advance();
+  }
+  if(k==='heal'){
+    r.hp=r.hp.map((v,j)=>Math.min(roster[r.ids[j]].max,v+Math.ceil(roster[r.ids[j]].max*.35)+(has(r,6)?10:0)));
+    r.phase='talk';return render();
+  }
+  if(k==='upgrade'||k==='remove')return modal(k==='upgrade'?'강화할 카드':'제거할 카드','<p>강화하면 피해·방벽·회복 등의 기본값이 오릅니다.</p>'+r.deck.map((x,j)=>k==='upgrade'&&x.plus?'':cardItem(x,(k==='upgrade'?'plus:':'drop:')+j)).join(''));
+  if(k==='plus'||k==='drop'){
+    if(k==='plus')r.deck[i].plus=true;
+    else r.deck.splice(i,1);
+    r.phase='talk';return render();
+  }
+  if(k==='talk'){
+    bond(m,arg,5);
+    const idx=level(m,arg)>=3?1:0;
+    m.read.push(arg+'-'+idx);advance();
+    return modal(people(arg),`<div class="duo">${hero(arg[0])}${hero(arg[1])}</div>`+talks[arg][idx].split(' / ').map((line,j)=>`<p>${roster[arg[j]].name}　“${line}”</p>`).join('')+`<p class="gold">유대 +5　·　${level(m,arg)}단계</p>`);
+  }
+  if(r?.fight)battleInput(k,arg);
+}
+document.addEventListener('click',e=>{
+  const key=e.target.closest('[data-a]')?.dataset.a;
+  if(!key||busy)return;
+  if(key!=='audio'&&!state.mute)score.start();
+  command(key);
+});
+
+function intent(e){
+  if(e.stun&&!e.boss)return '기절';
+  const [type,n]=e.intent,t=aim(r.fight,e),v=attackValue(r,e);
+  return {hit:`⚔ ${v} › ${t.pet?t.name:roster[t.id].name}`,sweep:`전체 ⚔ ${v}`,block:`방어 +${n}`,up:`공격 +${n}`,weak:`마나 −${n}`,summon:'증원 소환'}[type];
+}
+const enemyState=e=>[e.armor?'방어 '+e.armor:'',e.curse?'저주 '+e.curse:'',e.mark?'표식':'',e.bleed?'출혈 '+e.bleed:'',e.stun?(e.boss?'반감':'기절'):''].filter(Boolean).join(' ');
+function health(u){
+  return `<span class="health"><i style="width:${100*u.hp/u.max}%"></i><b>${u.hp}/${u.max}</b></span>`;
+}
+function enemyUnit(e){
+  return `<button class="foe ${e.uid===targetId?'target':''}" id="${e.uid}" data-a="enemy:${e.uid}">
+    <span class="intent">${intent(e)}</span><span class="foepic">${face(e.id)}<b>${enemyState(e)}</b></span>
+    <span class="ename">${mob(e.id).name}</span>${health(e)}</button>`;
+}
+function heroUnit(h){
+  const a=roster[h.id],s=r.fight;
+  return `<button class="unit a${m.awake[h.id]} ${live(h)?'':'ko'} ${signal(s,h.id)?'lit':''}" id="${h.uid}" data-a="skill:${h.id}" style="--t:${a.color}">
+    <div class="unitpic">${hero(h.id)}<b>${!live(h)?'쓰러짐':h.ta?'도발 '+h.ta:signal(s,h.id)?'✦ 연계':''}</b><strong>${a.name}</strong></div>
+    ${health(h)}<small>${!live(h)?'전투 불가':s.power?'기술 사용함':'◇ 2　'+['방벽','저주','단검','바람','혈검','가속'][h.id]}</small></button>`;
+}
+function glyph(c){
+  const map=[
+    [0,1,2,3,0,3,1,0,3,2,1,3,1,0,1,3],
+    [4,5,6,7,7,7,5,5,6,4,4,6,6,7,7,6],
+    [8,9,10,11,9,10,8,11,8,9,9,10,10,8,11,9]
+  ];
+  const slot=c.id>=96?[0,6,9,12,13,14][c.owner]:map[c.owner]?.[c.id%16]??(c.fx.heal||c.fx.mend?15:[12,13,14][c.owner-3]);
+  return `<i class="glyph" style="background-position:${slot%4*100/3}% ${Math.floor(slot/4)*100/3}%"></i>`;
+}
+function token(x,i){
+  const s=r.fight,c=cardList[x.id],a=roster[c.owner],f=c.fx,glow=s.guided&&s.turn===3&&x.id===[16,32][s.lesson];
+  const short=f.d?`피해 ${f.d}${f.hits?'×'+f.hits:''}`:f.ao?'전체 '+f.ao:f.b?'방벽 '+f.b:f.curse?'저주 '+f.curse:f.pet?'소환':f.heal?'회복 '+f.heal:f.draw?'뽑기 '+f.draw:f.mark?'표식':f.stun?'기절':c.rank;
+  return `<button class="handcard ${chosen===i?'selected':''} ${glow?'guided':''} ${problem(r,i)?'dim':''}" data-a="card:${i}" data-index="${i}" style="--t:${a.color}" aria-label="${c.name} 마나 ${cost(r,x)} ${c.desc}">
+   <span class="panelart">${glyph(c)}</span><em>${cost(r,x)}</em><b>${c.name}${x.plus?'✦':''}</b><small>${short}</small></button>`;
+}
+function instruction(s){
+  if(s.guided&&s.turn===3)return s.lesson?'루나의 단검으로 저주를 베세요.':'세레나의 저주의 속삭임으로 적을 묶으세요.';
+  if(links(s).length)return '연계 완성! 빛나는 합동기를 누르세요.';
+  if(s.guided&&s.turn===1)return '카드를 적에게 끌거나, 누른 뒤 적을 선택하세요.';
+  if(s.guided&&s.turn===2)return '다른 영웅의 카드를 이어 내면 연계 +18. 다음 턴에 합동기를 펼칩니다.';
+  if(!s.hand.some((_,i)=>!problem(r,i)))return '고유 기술을 쓰거나 턴을 종료하세요.';
+  if(s.gauge===100)return '✦ 연계 표시가 뜬 영웅과 다른 영웅의 카드를 쓰세요.';
+  return '카드를 적에게 끌어 놓으세요. 영웅을 누르면 고유 기술을 봅니다.';
+}
+function combat(){
+  const s=r.fight;
+  const offset=$('#hand')?.scrollLeft||0;
+  if(!s.enemies.some(e=>e.uid===targetId))targetId=s.enemies[0]?.uid;
+  const active=s.enemies.find(e=>e.uid===targetId),x=s.hand[chosen],c=cardList[x?.id];
+  const ready=links(s),tut=s.guided&&s.turn===3;
+  const selected=c?`<span><b style="color:${roster[c.owner].color}">${roster[c.owner].name} · ${c.name}${x.plus?' ✦':''}</b>　${c.desc}</span>`+btn('cast',need(c.fx)?'공격':'사용','use'):`<span>${instruction(s)}</span>`;
+  show('combat',`<header>${btn('pause','☰ 메뉴')}<strong>${r.act+1}막　${r.node+1} / 9　·　${s.turn}턴</strong>${btn('rules','? 규칙')}</header>
+    <div id="foes" class="${s.enemies.length>3?'many':''}">${s.enemies.map(enemyUnit).join('')}</div>
+    <div class="middle"><span id="barrier">방벽 ${s.shield}</span><div class="pets">${s.pets.map(p=>`<small id="${p.uid}">${p.name} ${p.atk}/${p.hp}</small>`).join('')||`<span>${active?mob(active.id).name:''} 조준</span>`}</div></div>
+    <div id="party">${s.heroes.map(heroUnit).join('')}</div>
+    <div class="linkbar"><div class="meter"><b>인연　${Math.floor(s.gauge)} / 100</b><div><i style="width:${s.gauge}%"></i></div></div>${ready.length?ready.map(c=>btn('link:'+c.pair,c.name,'linked')).join(''):btn('links',tut?'월식의 처형':'연계 조건')}</div>
+    <div id="tip" role="status">${selected}</div>
+    <div id="hand">${s.hand.map(token).join('')||'<p>손패가 비었습니다.</p>'}</div>
+    <footer><b>◇ 마나 ${s.mana}</b>${btn('piles',`덱 ${s.pile.length} · 버림 ${s.spent.length}`)}${btn(tut?'practice':'end',tut?'연습 안내':'턴 종료','end')}</footer>`);
+  $('#hand').scrollLeft=offset;
+  if(tut)$('#hand').scrollLeft=0;
+  for(const el of document.querySelectorAll('.handcard'))wire(el);
+}
+function battleInput(k,arg){
+  const s=r.fight,i=Number(arg),enemy=()=>s.enemies.find(v=>v.uid===targetId)||s.enemies[0];
+  if(k==='pause')return modal('원정 일시 정지',`<p>${acts[r.act][0]} · ${s.turn}턴<br>행동 후 이 브라우저에 저장합니다.</p>`,btn('home','홈으로')+btn('audio',state.mute?'소리 켜기':'소리 끄기','sound')+btn('close','계속'));
+  if(k==='rules')return modal('전투 방법',`<p>카드를 적에게 끌거나, 카드를 눌러 설명을 보고 적을 누르세요. 방어 카드는 사용을 누르세요. 영웅을 누르면 마나 2로 한 턴에 한 번 고유 기술을 씁니다.</p><p>다른 영웅의 카드로 이어가면 연계 +18. 저주나 표식을 다른 영웅이 쓰면 +8, 출혈은 +4. 연계 100에서 조건을 만족한 영웅의 동료가 카드를 내면 합동기가 열립니다.</p><p>저주 · 받는 피해 1.5배, 주는 피해 75%<br>표식 · 다음 피해 2배<br>출혈 · 매 턴 피해 후 수치 1 감소<br>기절 · 행동 취소, 보스는 공격 피해 절반</p><p>방벽은 모두 함께 쓰며 다음 턴 시작에 사라집니다. 전원이 쓰러지면 원정이 끝납니다.</p>`,(s.guided?btn('skip','연습 건너뛰기'):'')+btn('close','확인'));
+  if(k==='skip'){m.lesson=true;s.guided=false;return render()}
+  if(k==='practice')return modal('월식의 처형','<p>'+instruction(s)+'</p><p>저주를 걸고 같은 적에게 단검을 쓰면 이번에는 자동으로 합동기가 나갑니다. 다음부터는 합동기 버튼을 눌러 주세요.</p>',btn('skip','연습 건너뛰기')+btn('close','계속'));
+  if(k==='piles')return modal('남은 카드',s.pile.slice().sort((x,y)=>x.id-y.id).map(x=>cardItem(x,'close')).join('')+'<h2>버린 카드</h2>'+s.spent.map(x=>cardItem(x,'close')).join(''));
+  if(k==='enemy'){
+    targetId=arg;
+    if(chosen===null){combat();return notice(`${mob(enemy().id).name}　${intent(enemy())} ${enemyState(enemy())}`)}
+    k='cast';
+  }
+  if(k==='card'){
+    if(chosen!==i){
+      chosen=i;combat();
+      const err=problem(r,i);
+      if(err)notice(err);
+      return;
+    }
+    k='cast';
+  }
+  if(k==='skill'){
+    const h=roster[i];
+    return modal(h.name+' · 고유 기술',`<p>${h.skill}${m.awake[i]?' · 각성 강화':''}</p><p>연계　${h.condition}<br>대상　${mob(enemy().id).name}</p>`,btn('close','취소')+important('power:'+i,'마나 2 사용'));
+  }
+  if(k==='link'){
+    const c=Book.combos.find(x=>x.pair===arg);
+    return modal(c.name,`<div class="duo">${hero(arg[0])}${hero(arg[1])}</div><p>${c.desc}</p><p>대상　${mob(enemy().id).name}${level(m,arg)>=3?' · 위력 +20%':''}</p>`,btn('close','취소')+important('combo:'+arg,'합동기 발동'));
+  }
+  if(k==='combo')return perform(()=>unleash(r,m,arg,enemy()));
+  if(k==='end')return perform(()=>endTurn(r));
+  if(k==='cast'||k==='power'){
+    const skill=k==='power',slot=skill?i:chosen,err=problem(r,slot,skill);
+    if(err)return notice(err);
+    return perform(()=>use(r,m,slot,enemy(),skill));
+  }
+}
+function wire(el){
+  let drag=false,x,y,ghost,idx=Number(el.dataset.index);
+  function finish(){
+    ghost?.remove();ghost=null;el.style.opacity='';
+    $('.hover')?.classList.remove('hover');drag=false;x=null;
+  }
+  el.onpointerdown=e=>{
+    if(busy||!e.isPrimary)return;
+    x=e.clientX;y=e.clientY;el.setPointerCapture(e.pointerId);
+  };
+  el.onpointermove=e=>{
+    if(x==null||!e.isPrimary)return;
+    const dx=e.clientX-x,dy=e.clientY-y;
+    if(!drag&&dy< -12&&Math.abs(dx)<-dy*2)drag=true;
+    if(!drag)return;
+    if(!ghost){
+      const box=el.getBoundingClientRect();
+      ghost=el.cloneNode(true);ghost.removeAttribute('data-a');ghost.removeAttribute('data-index');
+      ghost.style.cssText+=`;position:fixed;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px;pointer-events:none;z-index:40;font-size:12px;padding:0;opacity:.85`;
+      document.body.append(ghost);el.style.opacity='.3';
+    }
+    ghost.style.transform=`translate(${dx}px,${dy}px)`;
+    $('.hover')?.classList.remove('hover');
+    document.elementFromPoint(e.clientX,e.clientY)?.closest('.foe')?.classList.add('hover');
+  };
+  el.onpointerup=e=>{
+    if(!drag)return finish();
+    const foe=$('.hover'),onField=e.clientY<$('#tip').getBoundingClientRect().top&&e.clientY>=$('header').getBoundingClientRect().bottom;
+    finish();
+    el.onclick=ev=>ev.stopPropagation();
+    if(onField){
+      if(foe)targetId=foe.id;
+      chosen=idx;battleInput('cast');
+    }
+    if(el.isConnected&&!busy)combat();
+  };
+  el.onpointercancel=finish;
+}
+
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const moving=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function film(pair,skip){
+  const f=$('#film'),c=Book.combos.find(v=>v.pair===pair);
+  const delay=moving()?2480:850;
+  const first=pair[0],second=pair[1];
+  f.className=pair==='12'?'moon':'';
+  f.innerHTML=`<div class="cut upper">${pair==='12'?'':hero(first)}</div><div class="cut lower">${pair==='12'?'':hero(second)}</div>
+    <div class="flair"></div><div class="caption"><small>${people(pair)}</small><h1>${c.name}</h1></div>`;
+  f.hidden=false;score.cue('flare');
+  const t=performance.now();
+  await new Promise(resolve=>{
+    const timer=setTimeout(resolve,delay);
+    f.onclick=()=>{if(skip&&moving()){clearTimeout(timer);setTimeout(resolve,Math.max(0,delay-1000-(performance.now()-t)));f.onclick=null}};
+  });
+  f.hidden=true;f.onclick=null;f.replaceChildren();score.cue('reflect');
+}
+function point(el){
+  const b=el.getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2};
+}
+function particle(p,color,cls,frames,time){
+  const el=document.createElement('i');
+  el.className='fx '+cls;el.style.cssText=`left:${p.x}px;top:${p.y}px;color:${color}`;
+  document.body.append(el);
+  el.animate(frames,{duration:time,easing:'ease-out'}).onfinish=()=>el.remove();
+}
+async function playback(ev,quick){
+  const a=$('#'+ev.from),t=$('#'+ev.to);
+  if(!t)return;
+  const punch=ev.style==='hit',guard=ev.style==='ward',red=ev.from.startsWith('e'),flash=ev.style==='hex';
+  const hue=red?'#ff755c':flash?'#dd8fff':guard?'#8effdf':roster[+ev.from[1]]?.color||'#ffd791';
+  const n=point(t),o=point(a||t),dx=n.x-o.x,dy=n.y-o.y,d=Math.max(1,Math.hypot(dx,dy));
+  const wind=quick?98:185,back=quick?120:215;
+  if(moving()&&a!==t&&a&&(punch||flash)){
+    const move=k=>`translate(${dx*k}px,${dy*k}px)`;
+    const projectile=flash||['h1','h3','h5'].includes(ev.from)||ev.from.startsWith('p');
+    const k=projectile?.11:Math.max(.22,1-75/d);
+    a.style.zIndex='6';
+    a.animate([{transform:'none'},{transform:move(-.09)+' scale(1.08)',offset:.24},
+      {transform:move(k)+' scale(1.04)',filter:`drop-shadow(0 0 10px ${hue})`,offset:.46},
+      {transform:move(k),offset:.56},{transform:'none'}],wind+back).onfinish=()=>a.style.zIndex='';
+    const angle=Math.atan2(dy,dx);
+    const trail=(q,z)=>move(q)+` rotate(${angle}rad) scaleX(${z})`;
+    particle(o,hue,'trail',[{transform:trail(0,0)},{transform:trail(.2,.18),offset:.4},{transform:trail(.9,1.3)}],wind);
+    score.cue('swing');await wait(wind);
+  }
+  if(moving()){
+    t.animate([{filter:'brightness(2.8)'},{transform:`translate(${punch?5:0}px,${punch?(red?7:-7):0}px)`,offset:.2},{transform:'none',filter:'none'}],back);
+    const ang=red?40:-45;
+    particle(n,hue,'ring',[{transform:'scale(.2)'},{transform:'scale(1.7)',opacity:0}],300);
+    if(punch){
+      particle(n,hue,'slash',[{transform:`rotate(${ang}deg) scaleX(.1)`},{transform:`rotate(${ang}deg) scaleX(1.1)`,offset:.35},{transform:`rotate(${ang}deg) scaleY(.1)`,opacity:0}],235);
+      for(let i=0;i<10;i++)particle(n,hue,'spark',[{transform:`rotate(${i*137}deg) translateY(5px)`},{transform:`rotate(${i*137}deg) translateY(${48+i%3*14}px) scale(.1)`,opacity:0}],320);
+    }
+  }
+  score.cue(guard?'block':flash?'spell':'impact');
+  const label=document.createElement('strong');
+  label.className='amount';label.textContent=ev.label;
+  label.style.cssText=`left:${n.x}px;top:${n.y-15}px;color:${hue}`;
+  document.body.append(label);
+  setTimeout(()=>label.remove(),680);
+  const hp=t.querySelector('.health');
+  if(hp){
+    const max=hp.textContent.split('/')[1];
+    hp.querySelector('b').textContent=ev.hp+'/'+max;
+    hp.querySelector('i').style.width=(100*ev.hp/max)+'%';
+    if(ev.hp===0)t.classList.add('ko');
+  }
+  $('#barrier').textContent='방벽 '+ev.shield;
+  await wait(moving()?back:65);
+}
+async function perform(fn){
+  if(busy||!fn())return;
+  chosen=null;busy=true;root.inert=true;
+  const s=r.fight,log=s.log.splice(0);
+  save();
+  try{
+    for(const e of log){
+      if(e.style==='film')await film(e.pair,e.skip);
+      else await playback(e,log.length>=4);
+    }
+  }finally{
+    busy=false;root.inert=false;
+    if(s.done){
+      r.hp=s.heroes.map(h=>h.hp);r.turns+=s.turn;
+      if(s.done==='won'){victory(r,m);score.cue('win')}
+      else{delete r.fight;r.phase='lost';score.cue('lose')}
+    }
+    render();
+  }
+}
+if(r?.fight?.done){
+  r.hp=r.fight.heroes.map(h=>h.hp);r.turns+=r.fight.turn;
+  if(r.fight.done==='won')victory(r,m);else{delete r.fight;r.phase='lost'}
+  save();
+}
+home();
+if(state.mute)score.toggle();
+
+</script></body></html>
