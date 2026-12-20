@@ -110,13 +110,45 @@ dialog::backdrop{background:#060618cb}dialog h2{margin-bottom:14px}dialog .foot{
 #tip{padding:0 4%;line-height:1.4;text-align:center;color:#f5ecdc;word-break:keep-all}
 #tip b{color:var(--gold)}
 #tip button{height:75%;width:18%;flex:none}
-#hand{overflow-x:auto;overflow-y:hidden;justify-content:safe center;scrollbar-width:none;gap:1.1cqw;padding:3px 2%}
-.handcard{height:96%;width:18%;border-color:var(--t);touch-action:pan-x;overflow:hidden;text-align:center;line-height:1.15}
-.handcard b{font-size:.93em;min-height:2.3em;display:grid;place-items:center;word-break:normal}
-.handcard small{color:var(--t);font-size:.86em;padding-bottom:3px}
-.handcard em{color:#d6ebff;border-right:1px solid #729dc8;border-bottom:1px solid #729dc8;min-width:1.5em;font-size:1em;padding:2px;background:#123556}
-.handcard.dim{filter:brightness(.62)}
-.handcard.selected,.guided{box-shadow:0 0 9px #fff3a2;border:2px solid #ffea94}
+#hand{overflow-x:auto;overflow-y:hidden;justify-content:safe center;scrollbar-width:none;gap:1.2cqw;padding:0 1.8%;isolation:isolate;background:radial-gradient(ellipse at bottom,#44324670,transparent 74%)}
+.handcard{height:89%;width:18.2%;touch-action:pan-x;overflow:hidden;text-align:center;line-height:1.15;
+  transform-origin:50% 90%;transform:translateY(calc(.16cqh * var(--fan) * var(--fan))) rotate(calc(var(--fan)*1.55deg));
+  border:1px solid #dcb574;border-radius:48% 48% 8px 8px / 14% 14% 8px 8px;
+  background:linear-gradient(116deg,#473650,#171526 62%,#2d243b);box-shadow:inset 0 0 0 2px #110e1a,inset 0 0 0 3px #bc925e80,0 3px 6px #000}
+.handcard:not(.dim){box-shadow:inset 0 0 0 2px #110e1a,inset 0 0 0 3px #bc925e80,0 0 6px #77ffc490}
+.handcard .panelart{margin:4px 4px 0;border-radius:50% 50% 33% 33%;border:1px solid #d1ae73;box-shadow:0 2px 6px #080611}
+.handcard b{font-size:.95em;min-height:2.22em;display:grid;place-items:center;padding:0 4px;text-shadow:0 1px 2px #000}
+.handcard small{color:var(--t);font-size:.89em;padding-bottom:5px}
+.handcard em{left:4%;top:7%;display:grid;place-items:center;color:white;text-shadow:0 1px 3px #0b123b;min-width:1.7em;aspect-ratio:1;font-size:1em;padding:0;border:1px solid #f7e2a9;border-radius:50%;background:radial-gradient(circle at 30% 25%,#62e0ff,#1b559c 48%,#102553 75%);box-shadow:0 2px 4px #000}
+.handcard.dim{filter:brightness(.62) saturate(.52)}
+.handcard.selected,.handcard.guided{border-color:#ffefab;box-shadow:0 0 9px #ffce5c,inset 0 0 0 2px #ffde82}
+#hand .handcard.selected{transform:translateY(-4%) scale(1.025);z-index:1;background:linear-gradient(#6e4c33,#36243b)}
+#hand:has(.selected) .handcard:not(.selected){opacity:.74}
+#tip.previewing{grid-row:4/6;padding:1% 2% 0}
+.inspect{height:100%;width:100%;display:flex;align-items:center;gap:2.2cqw;padding:1cqw 2cqw;
+ background:linear-gradient(105deg,#322537,#161526 58%,#232037);border:1px solid #947348;border-radius:8px;box-shadow:inset 0 0 15px #080611}
+.inspect-art{position:relative;width:min(19cqw,10cqh);aspect-ratio:1;flex:none;overflow:hidden;border-radius:50%;border:2px solid #e7bf78;box-shadow:0 0 8px var(--t)}
+.details{flex:1;text-align:left;line-height:1.35;text-wrap:pretty;overflow-wrap:anywhere}
+.details strong{display:block;color:#99f0d1}
+.details .blocked{color:#ffaf93}
+#tip .inspect button{min-width:44px;width:15%;height:min(55px,85%);color:#ffe8c4}
+#field .field-play{position:absolute;bottom:1.5%;left:50%;translate:-50% 0;z-index:100;width:42%;height:clamp(42px,13%,58px);border-radius:30px;font-size:1.1em;box-shadow:0 0 12px #ffae54a0,inset 0 0 0 3px #a963324d}
+#field.choosing .focus{visibility:hidden}
+#field.aiming .foe:enabled .figure:after{display:block;--shine:#ff9d65;border-width:2px}
+#field.aiming .foe:enabled .plan:after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border:7px solid transparent;border-top-color:#ffcd83;filter:drop-shadow(0 1px 2px #560f06)}
+#field.aiming .foe:disabled{opacity:.45}
+@media(prefers-reduced-motion:no-preference){
+ #hand .selected{animation:pickUp .18s ease-out}
+ .inspect-art{animation:unveil .16s ease-out}
+ #field.aiming .foe:enabled .plan:after{animation:pointDown .52s ease-in-out infinite alternate}
+ @keyframes pickUp{from{transform:translateY(7%);filter:brightness(1.55)}}
+ @keyframes pointDown{to{translate:-50% 4px}}
+}
+@container(max-height:690px){
+ .inspect-art{display:none}
+ .details{font-size:11px;line-height:1.24}
+ .handcard small{padding-bottom:4px}
+}
 footer{justify-content:space-between;padding:0 3%;border-top:1px solid var(--edge)}
 footer b{font-size:1.16em;color:#abddff}footer button{height:80%;width:31%}
 footer button.end{font-size:1.08em}
@@ -128,9 +160,8 @@ footer button.end{font-size:1.08em}
 .event-note{padding:12px 14px;margin:12px 0;background:linear-gradient(105deg,#0b1024f2,#17122beb);border-left:3px solid var(--gold);border-radius:3px 8px 8px 3px}
 .event-note h2{margin:0 0 6px;color:var(--gold)}
 .event-note p{margin:0;color:#fff4e8;line-height:1.7;word-break:keep-all}
-.choose{color:#ffe298;white-space:nowrap}
-.choosing .foe .sprite{filter:drop-shadow(0 0 5px #ffe793) brightness(1.23)}
-.choosing .foe .enemy-info{outline:1px solid #ffd58b}
+.aiming .foe:enabled .sprite{filter:drop-shadow(0 0 5px #ffe793) brightness(1.23)}
+.aiming .foe:enabled .enemy-info{outline:1px solid #ffd58b}
 #film:not(.moon) .cut{background:linear-gradient(125deg,var(--tone1),#161128 48%,var(--tone2))}
 #film:not(.moon) .lower{clip-path:polygon(0 65.8%,100% 32.8%,100% 100%,0 100%)}
 #film:not(.moon) .portrait{width:max(105%,46cqh);left:50%;translate:-50% 0}
@@ -181,13 +212,13 @@ footer button.end{font-size:1.08em}
 .figure:before,.figure:after{content:"";bottom:-5%;left:50%;translate:-50% 0;width:76%;height:19%;border-radius:50%;background:radial-gradient(ellipse,#130820ea 10%,#10061988 48%,transparent 72%)}
 .figure:after{background:transparent;box-shadow:0 0 4px var(--shine),inset 0 0 5px var(--shine);border:1.5px solid var(--shine);display:none;z-index:-1}
 .friend{--shine:var(--t)!important}
-.target .figure:after,.caster .figure:after,.hover .figure:after{display:block}
-#field .hover .sprite,#field .caster .sprite{filter:drop-shadow(0 0 5px var(--shine)) brightness(1.24)}
+.target .figure:after,.caster .figure:after{display:block}
+#field .caster .sprite{filter:drop-shadow(0 0 5px var(--shine)) brightness(1.24)}
 .plan,.enemy-info{position:absolute;left:50%;translate:-50% 0;display:block;text-align:center;font-size:clamp(10px,3.05cqw,15px);white-space:nowrap;line-height:1.35;text-shadow:0 1px 2px black}
 .plan{bottom:102%;background:#240f1cef;border:1px solid #d68c7c;color:#ffe9d5;padding:2px 6px;border-radius:5px}
 .enemy-info{top:105%;min-width:70%;padding:0 4px 2px;background:#110e1eda;border-radius:4px;color:#fff4e8}
 .enemy-info .health{height:1.23em;border-radius:1px}
-.target .enemy-info,.hover .enemy-info{outline:1px solid #ffc871;color:#ffe296}
+.target .enemy-info{outline:1px solid #ffc871;color:#ffe296}
 .target .plan:after{content:"";position:absolute;top:100%;left:50%;translate:-50% 0;border:5px solid transparent;border-top-color:#ffdf91}
 :is(.count-4,.count-5) .plan{font-size:clamp(9px,2.7cqw,13px);padding:2px 3px}
 :is(.count-4,.count-5) .enemy-info{width:94%;padding:2px}
@@ -6418,6 +6449,11 @@ const score=(()=>{
   function cue(kind){
     if(!context||muted)return;
     if(['swing','impact','reflect','block','spell'].includes(kind))return strikeSound(kind);
+    if(kind==='pick'){
+      note(context.currentTime,659,.12,.045);
+      note(context.currentTime+.04,988,.17,.032);
+      return;
+    }
     const pitches={flare:[82,164,330,660,988],rally:[294,440,587,880],turn:[294,440],summon:[220,330,440],hit:[146,73],win:[294,370,440,587],lose:[220,174,147],power:[196,392]};
     pitches[kind]?.forEach((n,i)=>note(context.currentTime+.08*i,n,kind==='hit'?.19:.52,.10,'triangle'));
   }
@@ -6502,10 +6538,23 @@ const mini=(id)=>`<span class="mini">${hero(id)}</span>`;
 function heading(text,back='home'){
   return `<header>${btn(back,'‹ 홈')}<strong>${text}</strong>${btn('audio',state.mute?'소리 켜기':'소리 끄기','sound')}</header>`;
 }
+let adOptions=false;
+function adEvent(event){
+  if(!handset)return;
+  try{window.AstelHost?.postMessage(event)}catch{/* Optional on older WebViews. */}
+}
+window.setAdOptions=required=>{
+  adOptions=!!required;
+  const button=$('#privacyAd');
+  if(button)button.hidden=!adOptions;
+};
 function show(cls,html){
   $('#message').hidden=true;
   score.battle(cls==='combat');
   root.className=cls;root.innerHTML=html;root.scrollTop=0;
+  if(cls==='title'&&!state.story)adEvent('title');
+  else if(cls==='story'&&(r?.phase==='ending'||r?.phase==='lost'))adEvent('result:'+r.round);
+  else adEvent('away');
   document.querySelector('main').dataset.act=r?.act||0;
   const sound=$('.sound');if(sound)sound.id='sound';
 }
@@ -6518,6 +6567,7 @@ function home(){
   show('title',`<div class="logotype"><small>P O C K E T　 ·　 A S T E L</small><h1>황혼원정</h1><div>✧　서른여덟 번째 아침　✧</div></div>
   <div class="roll">${[3,0,1,2,4,5].map(i=>`<div>${hero(i)}</div>`).join('')}</div>
   <div class="titlefoot">
+  ${handset?'<button class="bare" id="privacyAd" data-a="privacyAd" '+(adOptions?'':'hidden')+'>광고 개인정보 설정</button>':''}
   <p>태양을 삼킨 용, 끝나지 않는 하루.<br>이번에는 누구와 함께 싸우겠어?</p>
   ${r?important('resume',`${r.act+1}막 이어하기　›`):important('new','원정 시작　›')}
   <div class="foot">${r?btn('new','새 원정'):''}${btn('gallery','인연 도감')}${btn('records','기록')}${btn('audio',state.mute?'소리 켜기':'소리 끄기','sound')}</div>
@@ -6625,6 +6675,7 @@ function command(action){
   if(panel.open)panel.close();
   if(k==='close')return;
   if(k==='home')return home();
+  if(k==='privacyAd')return adEvent('privacy');
   if(k==='audio'){state.mute=!state.mute;score.toggle();save();return}
   if(k==='records')return records();
   if(k==='read')return replayScene(arg);
@@ -6662,7 +6713,10 @@ function command(action){
       if(r.act===2)r.phase='ending';
       else{r.act++;r.node=0;r.phase='intro'}
     }else if(r.phase==='intro')r.phase='map';
-    else {r=null;save();return home()}
+    else if(r.phase==='lost'||r.phase==='ending'){
+      const id=r.round;
+      r=null;save();adEvent('finish:'+id);return home();
+    }else return;
     return render();
   }
   if(k==='route'){
@@ -6816,7 +6870,7 @@ function glyph(c){
 function token(x,i){
   const s=r.fight,c=cardList[x.id],a=roster[c.owner],f=c.fx,glow=s.guided&&s.turn===3&&x.id===[16,32][s.lesson];
   const short=f.d?`피해 ${f.d}${f.hits?'×'+f.hits:''}`:f.ao?'전체 '+f.ao:f.b?'방벽 '+f.b:f.curse?'저주 '+f.curse:f.pet?'소환':f.heal?'회복 '+f.heal:f.draw?'뽑기 '+f.draw:f.mark?'표식':f.stun?'기절':c.rank;
-  return `<button class="handcard ${chosen===i?'selected':''} ${glow?'guided':''} ${problem(r,i)?'dim':''}" data-a="card:${i}" data-index="${i}" style="--t:${a.color}" aria-label="${c.name} 마나 ${cost(r,x)} ${c.desc}">
+  return `<button class="handcard ${chosen===i?'selected':''} ${glow?'guided':''} ${problem(r,i)?'dim':''}" data-a="card:${i}" aria-pressed="${chosen===i}" data-index="${i}" style="--t:${a.color};--fan:${s.hand.length<=5?i-(s.hand.length-1)/2:0}" aria-label="${c.name} 마나 ${cost(r,x)} ${c.desc}">
    <span class="panelart">${glyph(c)}</span><em>${cost(r,x)}</em><b>${c.name}${x.plus?'✦':''}</b><small>${short}</small></button>`;
 }
 function wireCombo(el){
@@ -6836,16 +6890,35 @@ function wireCombo(el){
   el.onpointercancel=el.onpointerup=el.onlostpointercapture=cancel;
   el.onclick=e=>{if(hold&&e.detail){e.stopPropagation();hold=false}};
 }
-const needsTarget=(s,c)=>need(c.fx.repeat&&s.prev?cardList[s.prev.id].fx:c.fx)&&s.enemies.length>1;
+function cardEffect(s,c){
+  return c.fx.repeat&&s.prev?cardList[s.prev.id].fx:c.fx;
+}
+function fieldAction(f){
+  if(f.ao||f.release||f.nova)return '전체 공격';
+  if(f.cloud||f.massmark||f.halt)return '전체 시전';
+  if(f.pet)return '정령 소환';
+  if(f.b)return '방벽 펼치기';
+  if(f.heal||f.mend)return '회복하기';
+  return '카드 사용';
+}
+function cardPreview(s,c,x,err){
+  const a=roster[c.owner],f=cardEffect(s,c);
+  const prompt=err||(need(f)?'빛나는 적을 누르세요':'전장의 ‘'+fieldAction(f)+'’를 누르세요');
+  return `<div class="inspect" style="--t:${a.color}">
+    <div class="inspect-art">${glyph(c)}</div>
+    <div class="details"><b>${a.name} · ${c.name}${x.plus?' ✦':''}</b>
+      <div>${c.desc}</div><strong class="${err?'blocked':''}">${prompt}</strong></div>
+    ${btn('unpick','취소')}</div>`;
+}
 function instruction(s){
   if(lessonReady(s))return '빛나는 월식의 처형을 누르세요.';
   if(s.guided&&s.turn===3)return s.lesson?'루나의 단검으로 저주를 베세요.':'세레나의 저주의 속삭임으로 적을 묶으세요.';
   if(links(s).length)return '합동기 한 번 눌러 발동 · 길게 눌러 설명 보기';
   if(!s.hand.some((_,i)=>!problem(r,i)))return s.mana>=2&&!s.power&&s.heroes.some(h=>!problem(r,h.id,true))?'고유 기술을 쓰거나 턴을 종료하세요.':'턴을 종료하세요.';
-  if(s.guided&&s.turn===1)return '카드를 적에게 끌거나, 누른 뒤 적을 선택하세요.';
+  if(s.guided&&s.turn===1)return '카드를 누르고, 공격할 적이나 금빛 버튼을 누르세요.';
   if(s.guided&&s.turn===2)return '다른 영웅의 카드를 이어 내면 연계 +18. 다음 턴에 합동기를 펼칩니다.';
   if(s.gauge===100)return '✦ 연계 표시가 뜬 영웅과 다른 영웅의 카드를 쓰세요.';
-  return '카드를 적에게 끌어 놓으세요. 영웅을 누르면 고유 기술을 봅니다.';
+  return '카드를 눌러 선택하세요. 영웅을 누르면 고유 기술을 봅니다.';
 }
 function combat(){
   const s=r.fight;
@@ -6854,20 +6927,38 @@ function combat(){
   const active=s.enemies.find(e=>e.uid===targetId),x=s.hand[chosen],c=cardList[x?.id];
   const ready=links(s),tut=s.guided&&s.turn===3;
   const previous=new Set([...root.querySelectorAll('.linked')].map(el=>el.dataset.a));
-  const aimRequired=c&&needsTarget(s,c);
-  const selected=c?`<span><b style="color:${roster[c.owner].color}">${roster[c.owner].name} · ${c.name}${x.plus?' ✦':''}</b>　${c.desc}</span>`+(aimRequired?'<strong class="choose">적 선택</strong>':btn('cast',need(c.fx)?'공격':'사용','use')):`<span>${instruction(s)}</span>`;
+  const err=c&&problem(r,chosen);
+  const selected=c?cardPreview(s,c,x,err):`<span>${instruction(s)}</span>`;
   show('combat',`<header>${btn('pause','☰ 메뉴')}<strong>${r.act+1}막　${r.node+1} / 9　·　${s.turn}턴</strong>${btn('rules','? 규칙')}</header>
     ${battlefield(s,active)}
-    <div class="linkbar ${ready.length?'primed':''}">${ready.length?ready.map(c=>btn('combo:'+c.pair,c.name,'linked')).join(''):`<div class="meter"><b>연계 게이지 ${Math.floor(s.gauge)} / 100</b><div><i style="width:${s.gauge}%"></i></div></div>${btn('links','연계 조건')}`}</div>
-    <div id="tip" role="status">${selected}</div>
+    <div ${c?'hidden':''} class="linkbar ${ready.length?'primed':''}">${ready.length?ready.map(c=>btn('combo:'+c.pair,c.name,'linked')).join(''):`<div class="meter"><b>연계 게이지 ${Math.floor(s.gauge)} / 100</b><div><i style="width:${s.gauge}%"></i></div></div>${btn('links','연계 조건')}`}</div>
+    <div id="tip" class="${c?'previewing':''}" role="status">${selected}</div>
     <div id="hand">${s.hand.map(token).join('')||'<p>손패가 비었습니다.</p>'}</div>
     <footer><b>◇ 마나 ${s.mana}</b>${btn('piles',`덱 ${s.pile.length} · 버림 ${s.spent.length}`)}${btn(tut?'practice':'end',tut?'연습 안내':'턴 종료','end')}</footer>`);
   $('#hand').scrollLeft=offset;
-  if(aimRequired&&!problem(r,chosen))$('#field').classList.add('choosing');
+  if(c&&!err){
+    const field=$('#field'),f=cardEffect(s,c);
+    field.classList.add('choosing');
+    if(need(f)){
+      field.classList.add('aiming');
+      for(const foe of field.querySelectorAll('.foe')){
+        if(tut&&s.lesson===1&&foe.id!==s.tutorialTarget)foe.disabled=true;
+      }
+    }else{
+      field.insertAdjacentHTML('beforeend',btn('cast',fieldAction(f),'use field-play'));
+    }
+  }
   if(tut)$('#hand').scrollLeft=0;
   if(lessonReady(s)){
     for(const el of root.querySelectorAll('button:not(.linked)'))el.disabled=true;
-  }else for(const el of root.querySelectorAll('.handcard'))wire(el);
+  }else{
+    for(const el of root.querySelectorAll('.handcard'))guardTap(el);
+    const picked=$('#hand .selected');
+    if(picked){
+      const hand=$('#hand'),box=picked.getBoundingClientRect(),area=hand.getBoundingClientRect();
+      hand.scrollLeft+=Math.min(0,box.left-area.left-5)+Math.max(0,box.right-area.right+5);
+    }
+  }
   for(const el of root.querySelectorAll('.linked'))wireCombo(el);
   speech();
   if(ready.some(c=>!previous.has('combo:'+c.pair)))navigator.vibrate?.(30);
@@ -6876,24 +6967,26 @@ function battleInput(k,arg){
   const s=r.fight,i=Number(arg),enemy=()=>s.enemies.find(v=>v.uid===targetId)||s.enemies[0];
   if(lessonReady(s)&&!['link','combo'].includes(k))return;
   if(k==='pause')return modal('원정 일시 정지',`<p>${acts[r.act]} · ${s.turn}턴<br>행동 후 이 브라우저에 저장합니다.</p>`,btn('home','홈으로')+btn('audio',state.mute?'소리 켜기':'소리 끄기','sound')+btn('close','계속'));
-  if(k==='rules')return modal('전투 방법',`<p>카드를 적에게 끌거나, 카드를 눌러 설명을 보고 적을 누르세요. 방어 카드는 사용을 누르세요. 영웅을 누르면 마나 2로 한 턴에 한 번 고유 기술을 씁니다.</p><p>다른 영웅의 카드로 이어가면 연계 +18. 다른 영웅이 건 저주나 표식을 때릴 때마다 +${LINK_PER_HIT}, 출혈은 +4. 연계 100에서 조건을 만족한 영웅의 동료가 카드를 내면 합동기가 열립니다.</p><p>저주 · 받는 피해 1.5배, 주는 피해 75%<br>표식 · 다음 피해 2배<br>출혈 · 매 턴 피해 후 수치 1 감소<br>기절 · 행동 취소, 보스는 공격 피해 절반</p><p>방벽은 모두 함께 쓰며 다음 턴 시작에 사라집니다. 전원이 쓰러지면 원정이 끝납니다.</p>`,(s.guided?btn('skip','연습 건너뛰기'):'')+btn('close','확인'));
+  if(k==='rules')return modal('전투 방법',`<p>카드를 한 번 누르면 효과를 볼 수 있습니다. 공격할 때는 빛나는 적을, 방어·회복·전체기를 쓸 때는 전장에 뜨는 금빛 버튼을 누르세요.</p><p>같은 카드나 취소를 누르면 선택이 풀립니다. 다른 카드를 누르면 선택이 바뀝니다. 영웅을 누르면 마나 2로 한 턴에 한 번 고유 기술을 씁니다.</p><p>다른 영웅의 카드로 이어가면 연계 +18. 다른 영웅이 건 저주나 표식을 때릴 때마다 +${LINK_PER_HIT}, 출혈은 +4. 연계 100에서 조건을 만족한 영웅의 동료가 카드를 내면 합동기가 열립니다.</p><p>저주 · 받는 피해 1.5배, 주는 피해 75%<br>표식 · 다음 피해 2배<br>출혈 · 매 턴 피해 후 수치 1 감소<br>기절 · 행동 취소, 보스는 공격 피해 절반</p><p>방벽은 모두 함께 쓰며 다음 턴 시작에 사라집니다. 전원이 쓰러지면 원정이 끝납니다.</p>`,(s.guided?btn('skip','연습 건너뛰기'):'')+btn('close','확인'));
   if(k==='skip'){m.lesson=true;s.guided=false;return render()}
   if(k==='practice')return modal('월식의 처형','<p>'+instruction(s)+'</p><p>저주를 걸고 같은 적에게 단검을 쓰세요. 마지막에 빛나는 버튼을 직접 누르세요.</p>',btn('skip','연습 건너뛰기')+btn('close','계속'));
   if(k==='piles')return modal('남은 카드',s.pile.slice().sort((x,y)=>x.id-y.id).map(x=>cardItem(x,'close')).join('')+'<h2>버린 카드</h2>'+s.spent.map(x=>cardItem(x,'close')).join(''));
-  const direct=k==='enemy';
-  if(k==='enemy'){
-    targetId=arg;
-    if(chosen===null){combat();return notice(`${mob(enemy().id).name}　${intent(enemy())} ${enemyState(enemy())}`)}
-    k='cast';
+  if(k==='unpick'||(k==='card'&&chosen===i)){
+    chosen=null;return combat();
   }
   if(k==='card'){
-    if(chosen!==i){
-      chosen=i;combat();
-      const err=problem(r,i);
-      if(err)notice(err);
-      return;
+    if(!s.hand[i])return;
+    chosen=i;
+    score.cue('pick');
+    return combat();
+  }
+  if(k==='enemy'){
+    if(!s.enemies.some(e=>e.uid===arg))return;
+    if(chosen===null){
+      targetId=arg;combat();
+      return notice(`${mob(enemy().id).name}　${intent(enemy())} ${enemyState(enemy())}`);
     }
-    k='cast';
+    if(s.guided&&s.turn===3&&s.lesson===1&&arg!==s.tutorialTarget)return;
   }
   if(k==='skill'){
     const h=roster[i];
@@ -6905,51 +6998,26 @@ function battleInput(k,arg){
   }
   if(k==='combo')return perform(()=>unleash(r,m,arg,enemy()));
   if(k==='end')return perform(()=>endTurn(r));
-  if(k==='cast'||k==='power'){
+  if(k==='power'||k==='enemy'||k==='cast'){
     const skill=k==='power',slot=skill?i:chosen,err=problem(r,slot,skill);
     if(err)return notice(err);
-    if(!skill&&!direct&&needsTarget(s,cardList[s.hand[slot].id]))return notice('공격할 적을 직접 눌러 주세요.');
-    return perform(()=>use(r,m,slot,enemy(),skill),skill?roster[i].skill:cardList[s.hand[slot].id].name);
+    if(!skill){
+      const targeted=need(cardEffect(s,cardList[s.hand[slot].id]));
+      if(targeted!==(k==='enemy'))return notice(targeted?'공격할 적을 누르세요.':'전장의 금빛 버튼을 누르세요.');
+      if(targeted)targetId=arg;
+    }
+    return perform(()=>use(r,m,slot,enemy(),skill),skill?roster[i].skill:cardList[s.hand[slot].id].name,!skill);
   }
 }
-function wire(el){
-  let drag=false,x,y,ghost,idx=Number(el.dataset.index);
-  function finish(){
-    ghost?.remove();ghost=null;el.style.opacity='';
-    $('.hover')?.classList.remove('hover');drag=false;x=null;
-  }
-  el.onpointerdown=e=>{
-    if(busy||!e.isPrimary)return;
-    x=e.clientX;y=e.clientY;el.setPointerCapture(e.pointerId);
-  };
+// Horizontal swipes scroll the hand. A swipe must never select or play a card.
+function guardTap(el){
+  let start;
+  el.onpointerdown=e=>{start=e.isPrimary?e:null};
   el.onpointermove=e=>{
-    if(x==null||!e.isPrimary)return;
-    const dx=e.clientX-x,dy=e.clientY-y;
-    if(!drag&&dy< -12&&Math.abs(dx)<-dy*2)drag=true;
-    if(!drag)return;
-    if(!ghost){
-      const box=el.getBoundingClientRect();
-      ghost=el.cloneNode(true);ghost.removeAttribute('data-a');ghost.removeAttribute('data-index');
-      ghost.style.cssText+=`;position:fixed;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px;pointer-events:none;z-index:40;font-size:12px;padding:0;opacity:.85`;
-      document.body.append(ghost);el.style.opacity='.3';
-    }
-    ghost.style.transform=`translate(${dx}px,${dy}px)`;
-    $('.hover')?.classList.remove('hover');
-    document.elementFromPoint(e.clientX,e.clientY)?.closest('.foe')?.classList.add('hover');
+    if(start&&Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>10)start=null;
   };
-  el.onpointerup=e=>{
-    if(!drag)return finish();
-    const foe=$('.hover'),onField=e.clientY<$('#tip').getBoundingClientRect().top&&e.clientY>=$('header').getBoundingClientRect().bottom;
-    finish();
-    el.onclick=ev=>ev.stopPropagation();
-    if(onField){
-      chosen=idx;
-      if(foe)battleInput('enemy',foe.id);
-      else battleInput('cast');
-    }
-    if(el.isConnected&&!busy)combat();
-  };
-  el.onpointercancel=finish;
+  el.onpointercancel=()=>{start=null};
+  el.onclick=e=>{if(e.detail&&!start)e.stopPropagation();start=null};
 }
 
 function burst(p,hue,kind,dir){
@@ -7340,6 +7408,7 @@ function turnPage(skip){
   novel.close();delete novel.dataset.art;score.scene('');
   if(replay){replay=null;return}
   delete state.story;save();speech();
+  if(root.classList.contains('title'))adEvent('title');
 }
 novel.onclick=e=>turnPage(!!e.target.closest('#jump'));
 novel.oncancel=e=>{e.preventDefault();turnPage(true)};
@@ -7384,12 +7453,27 @@ function particle(p,color,cls,frames,time){
   document.body.append(el);
   el.animate(frames,{duration:time,easing:'ease-out'}).onfinish=()=>el.remove();
 }
-async function perform(fn,title){
+async function perform(fn,title,playingCard=false){
   if(busy||!fn())return;
   chosen=null;busy=true;root.inert=true;
   const s=r.fight,log=s.log.splice(0);
   save();
   try{
+    $('#field').classList.remove('choosing','aiming');
+    $('.field-play')?.remove();
+    if(playingCard&&moving()){
+      const card=$('.selected.handcard'),caster=$('.friend.caster');
+      if(card&&caster){
+        const from=point(card),to=point(caster);
+        const flash=card.cloneNode(true),box=card.getBoundingClientRect();
+        flash.removeAttribute('data-a');flash.disabled=true;
+        flash.style.cssText+=`;position:fixed;left:${box.left}px;top:${box.top}px;width:${box.width}px;height:${box.height}px;pointer-events:none;z-index:35;animation:none;transform:none;padding:0;font-size:${getComputedStyle(card).fontSize}`;
+        document.body.append(flash);
+        card.style.visibility='hidden';
+        flash.animate([{filter:'brightness(1.15)'},{transform:`translate(${to.x-from.x}px,${to.y-from.y}px) scale(.22)`,filter:'brightness(2.6)',opacity:0}],{duration:230,easing:'ease-in',fill:'forwards'}).onfinish=()=>flash.remove();
+        await wait(130);
+      }
+    }
     await playback(log,title);
   }finally{
     busy=false;root.inert=false;
@@ -7412,6 +7496,7 @@ function gameBack(){
   if(novel.open){turnPage(false);return true}
   if(panel.open){panel.close();return true}
   if(root.className==='title')return false;
+  if(!menu&&r?.fight&&chosen!==null){battleInput('unpick');return true}
   if(!menu&&r?.fight)modal('원정 일시 정지','<p>현재 전투를 저장했습니다.</p>',btn('home','홈으로')+btn('close','계속'));
   else home();
   return true;
