@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포켓 황혼원정 · 웹 ZIP 다운로드</title>
+<style>
+body{margin:0;background:#171321;color:#f7eefb;font:16px/1.6 system-ui,sans-serif}
+main{max-width:34rem;margin:12vh auto;padding:1.8rem}
+h1{line-height:1.18}button{border:0;border-radius:.55rem;padding:.9rem 1.2rem;background:#e7c196;color:#211626;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6}a{color:#f1cba4}
+</style>
+</head>
+<body><main>
+<p>2026.12.20 09:21 KST · 웹 검수본</p>
+<h1>포켓 황혼원정<br>최신 웹 ZIP</h1>
+<p>코덱스 원본 55.2MB. 안드로이드 APK는 포함하지 않습니다.</p>
+<button type="button" id="start">웹 ZIP 내려받기</button>
+<p id="status" aria-live="polite">압축을 푼 뒤 index.html을 열면 됩니다.</p>
+<p><a href="./play.html">브라우저 플레이 페이지로</a></p>
+<script>
+const total=55166422, chunkSize=8000000, expected='8d182f5602c3a21c45d1f785692ca9ece856ba0d88a17f622ed97d4e92d1a5a0';
+const btn=document.getElementById('start'), status=document.getElementById('status');
+btn.addEventListener('click',async()=>{
+ btn.disabled=true;
+ try{
+  const data=new Uint8Array(total), count=Math.ceil(total/chunkSize);
+  for(let i=0;i<count;i++){
+   status.textContent='다운로드 중 '+(i+1)+'/'+count;
+   const response=await fetch('./web-qa-20261220-0921/part-'+String(i).padStart(2,'0')+'.bin');
+   if(!response.ok) throw new Error('HTTP '+response.status);
+   const chunk=new Uint8Array(await response.arrayBuffer()), offset=i*chunkSize;
+   if(chunk.length!==Math.min(chunkSize,total-offset)) throw new Error('파일 크기 불일치');
+   data.set(chunk,offset);
+  }
+  status.textContent='원본 파일과 일치하는지 확인 중…';
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(hash!==expected) throw new Error('원본과 불일치');
+  const url=URL.createObjectURL(new Blob([data],{type:'application/zip'}));
+  const link=document.createElement('a');link.href=url;link.download='Pocket-Twilight-Web-QA.zip';
+  link.textContent='다운로드가 시작되지 않으면 여기를 누르세요.';
+  status.textContent='원본 파일 확인 완료. ';
+  status.append(link);link.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);link.remove()},180000);
+ }catch(e){status.textContent='ZIP을 받지 못했습니다. 연결을 확인하고 다시 시도해 주세요. ('+e.message+')';}
+ finally{btn.disabled=false;}
+});
+</script>
+</main></body></html>
