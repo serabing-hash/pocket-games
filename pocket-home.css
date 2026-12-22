@@ -1,0 +1,42 @@
+:root{background:#faf8f2;--line:#e5dfed;--ink:#211937;--muted:#534a64;--accent:#5040aa}
+body{color:var(--ink);background:radial-gradient(ellipse at 85% 1%,#efe5ff 0,transparent 34rem),#faf8f2}
+.container{width:min(1216px,calc(100% - 76px))}
+header{background:#faf8f2e8;border-color:#e9e1ee}
+.top{min-height:66px}.brand{gap:11px}.logo{width:35px;height:35px;background:#332456;border-radius:11px}
+.language-switch{background:#fff;border-color:#e4ddef;border-radius:13px}
+.language-switch [aria-current]{background:#332456;border-radius:9px}
+.pocket-hero{overflow:hidden;display:grid;position:relative;isolation:isolate;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);align-items:center;padding:clamp(24px,5vw,70px);margin-top:24px;border-radius:32px;color:#fff;background:radial-gradient(ellipse at 110% -8%,#6946a8,transparent 64%),linear-gradient(136deg,#1d1535,#2b1c51 60%,#422d75);box-shadow:0 20px 55px #30204624}
+.pocket-hero:before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(circle,#e0c9ff50 1px,transparent 1.3px);background-size:25px 25px;mask-image:linear-gradient(110deg,transparent 22%,#000 83%);pointer-events:none}
+.pocket-eyebrow{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:850;letter-spacing:.16em;line-height:1.4;color:#564584}
+.pocket-eyebrow i{width:8px;height:8px;flex:none;border-radius:3px;background:#9271ed;transform:rotate(45deg)}
+.pocket-hero .pocket-eyebrow{color:#d7c6ff}.pocket-hero .pocket-eyebrow i{background:#a9f4d3}.pocket-eyebrow span{opacity:.75}
+.pocket-hero h1{font-size:clamp(2.5rem,5.15vw,5rem);font-weight:900;letter-spacing:-.075em;line-height:1.06;margin:17px 0 17px;color:#fff}
+.hero-deck{font-size:clamp(1rem,1.38vw,1.16rem);line-height:1.7;max-width:27rem;color:#e4d9f4}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pocket-btn{min-height:47px;display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border:1px solid transparent;border-radius:12px;font-size:.91rem;font-weight:850;transition:background-color .18s,color .18s}
+.pocket-btn.primary{color:#172b28;background:#a9f4d3}.pocket-btn.primary:hover{background:#d3ffe9}.pocket-btn.secondary{border-color:#baa5e5a0;color:#fff}.pocket-btn.secondary:hover{background:#ffffff22}
+.pocket-hero a:focus-visible{outline-color:#a9f4d3}
+.hero-artwork{display:grid;gap:10px;grid-template-columns:1fr 1fr;grid-template-rows:clamp(102px,11.6vw,158px) clamp(95px,10vw,142px)}
+.hero-tile{position:relative;display:block;min-width:0;border:1px solid #c9b3f15e;border-radius:15px;overflow:hidden;background:#3f305a;box-shadow:0 8px 21px #160f3f7a;isolation:isolate}
+.hero-tile.boss{grid-column:1/-1}.hero-tile img{height:100%;width:100%;object-fit:cover;transition:transform .28s ease}.hero-tile:hover img{transform:scale(1.045)}.hero-tile.boss img{object-position:center 59%}.hero-tile.woodland img{object-position:center 30%}.hero-tile.expedition img{object-position:center 44%}
+.hero-tile:after{position:absolute;inset:0;content:"";background:linear-gradient(0deg,#160f28 1%,#160f2885 41%,transparent 80%);pointer-events:none}
+.hero-tile span{position:absolute;z-index:1;bottom:10px;left:12px;right:12px;color:white;font-size:clamp(.81rem,1.52vw,1.22rem);font-weight:850;line-height:1.22}
+.hero-tile small{display:block;color:#e8dcff;font-size:.58rem;letter-spacing:.12em;margin-bottom:3px}.hero-tile b{font-size:.78em;color:#a9f4d3}
+.launch-panel{margin-top:clamp(30px,5vw,62px);scroll-margin-top:18px}.pocket-section-head h2,#lineup h2{font-size:clamp(1.65rem,3.8vw,3rem);letter-spacing:-.06em;line-height:1.2;margin:8px 0 14px}
+.launch-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.launch-card{display:grid;grid-template-columns:minmax(0,.81fr) minmax(0,1fr);align-items:center;min-width:0;gap:17px;padding:13px;background:#e9e5fa;border:1px solid #e0d8f1;border-radius:22px;overflow:hidden}
+.launch-card.forest{background:#e3f2e5;border-color:#d0e5d4}.launch-card img{width:100%;aspect-ratio:4/3;height:auto;object-fit:contain;border-radius:13px;background:#ffffff8a}.launch-copy{padding:5px 7px 5px 0}.launch-copy h3{font-size:clamp(1.07rem,2vw,1.48rem);letter-spacing:-.04em;line-height:1.2}.launch-copy p{font-size:.9rem;margin:6px 0 9px;color:#4a4258}.launch-copy a{min-height:44px;padding:6px 12px;display:inline-flex;align-items:center;gap:9px;font-size:.87rem;background:#271f3d;color:white;font-weight:800;border-radius:10px}.launch-copy a:hover{background:#443275}
+#games{scroll-margin-top:18px}#lineup{margin-top:clamp(34px,5.8vw,71px)}#lineup .lineup-head p:last-child{color:var(--muted)}
+#lineup .lineup-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+#lineup article{background:#fff;border:1px solid #e5dfec;border-radius:21px;gap:10px;box-shadow:0 6px 19px #3324560b;transition:border-color .16s,box-shadow .16s}
+#lineup article:hover{border-color:#a391c3;box-shadow:0 9px 21px #33245613}
+#lineup .lineup-kind{align-self:flex-start;font-size:.72rem;padding:3px 9px;border-radius:100px;background:#eee9fc;color:#503c80}
+#lineup :is(#game-school,#game-kids) .lineup-kind{background:#e3f3e8;color:#28503a}#lineup :is(#game-puzzle,#game-board) .lineup-kind{background:#fff1e1;color:#734a26}
+#lineup .lineup-desc{font-size:.92rem;color:var(--muted)}#lineup .lineup-image{background:#f2eef9}
+#lineup .lineup-more{display:inline-flex;align-items:center;min-height:42px;font-size:.9rem;padding:4px 11px;gap:5px;border-radius:9px;text-decoration:none;background:#f0ebfc;color:#463575}
+#lineup .lineup-more:hover{background:#e6dcfd}
+.pstore-guide{background:#f0eaf8;border:1px solid #e6ddf1;border-radius:18px}
+footer{background:#f6f0fa;border-color:#e6ddf1}
+@media(max-width:1000px){#lineup .lineup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.container{width:calc(100% - 48px)}}
+@media(max-width:700px){.container{width:calc(100% - 30px)}.pocket-hero{grid-template-columns:1fr;padding:24px 18px 18px;margin-top:12px;border-radius:23px;gap:17px}.pocket-hero h1{font-size:clamp(2.2rem,9vw,3.8rem);margin:10px 0 8px}.hero-actions{margin-top:15px;gap:7px}.pocket-btn{min-height:44px;padding:7px 11px}.hero-artwork{gap:7px;grid-template-rows:104px 82px}.hero-tile{border-radius:11px}.hero-tile span{bottom:8px;left:9px;right:7px}.launch-grid{grid-template-columns:1fr;gap:10px}.launch-card{border-radius:16px;padding:10px;gap:12px}.launch-card img{max-height:120px}.launch-copy p{margin:5px 0}.pocket-section-head h2,#lineup h2{margin-bottom:10px}#lineup .lineup-grid{grid-template-columns:1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){.hero-tile:hover img{transform:none}}
