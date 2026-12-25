@@ -40,3 +40,8 @@ footer{background:#f6f0fa;border-color:#e6ddf1}
 @media(max-width:1000px){#lineup .lineup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.container{width:calc(100% - 48px)}}
 @media(max-width:700px){.container{width:calc(100% - 30px)}.pocket-hero{grid-template-columns:1fr;padding:24px 18px 18px;margin-top:12px;border-radius:23px;gap:17px}.pocket-hero h1{font-size:clamp(2.2rem,9vw,3.8rem);margin:10px 0 8px}.hero-actions{margin-top:15px;gap:7px}.pocket-btn{min-height:44px;padding:7px 11px}.hero-artwork{gap:7px;grid-template-rows:104px 82px}.hero-tile{border-radius:11px}.hero-tile span{bottom:8px;left:9px;right:7px}.launch-grid{grid-template-columns:1fr;gap:10px}.launch-card{border-radius:16px;padding:10px;gap:12px}.launch-card img{max-height:120px}.launch-copy p{margin:5px 0}.pocket-section-head h2,#lineup h2{margin-bottom:10px}#lineup .lineup-grid{grid-template-columns:1fr;gap:12px}}
 @media(prefers-reduced-motion:reduce){.hero-tile:hover img{transform:none}}
+
+/* Three published apps; retain existing narrow-screen card layout. */
+.launch-card.playground{background:#fff1d9;border-color:#efddbf}
+@media(min-width:1001px){.launch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.launch-card{grid-template-columns:minmax(0,1fr);align-content:start;gap:10px}.launch-card img{aspect-ratio:16/10;max-height:176px}.launch-copy{padding:0 5px 6px}}
+@media(min-width:701px) and (max-width:1000px){.launch-grid{grid-template-columns:1fr}.launch-card img{max-height:150px}}
